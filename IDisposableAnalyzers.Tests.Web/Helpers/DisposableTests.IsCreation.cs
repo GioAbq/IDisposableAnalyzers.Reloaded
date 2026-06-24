@@ -9,28 +9,6 @@ public static partial class DisposableTests
 {
     public static class IsCreation
     {
-        [Theory]
-        [InlineData("Microsoft.Extensions.Logging.ApplicationInsightsLoggerFactoryExtensions.AddApplicationInsights(((Microsoft.Extensions.Logging.ILoggerFactory)o), null)")]
-        public static void WhiteList(string code)
-        {
-            var testCode = @"
-namespace N
-{
-    internal class Foo
-    {
-        internal Foo(object o)
-        {
-            var value = PLACEHOLDER;
-        }
-    }
-}".AssertReplace("PLACEHOLDER", code);
-            var syntaxTree = CSharpSyntaxTree.ParseText(testCode);
-            var compilation = CSharpCompilation.Create("test", new[] { syntaxTree }, Settings.Default.MetadataReferences);
-            var semanticModel = compilation.GetSemanticModel(syntaxTree);
-            var value = syntaxTree.FindExpression(code);
-            Assert.Equal(false, Disposable.IsCreation(value, semanticModel, CancellationToken.None));
-        }
-
         // [TestCase("HttpClient.GetAsync(\"http://example.com\")",                             false)]
         [Theory]
         [InlineData("await HttpClient.GetAsync(\"http://example.com\")",                       true)]

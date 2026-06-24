@@ -38,8 +38,7 @@ public static class DocumentationTests
 
     public static TheoryData<DescriptorInfo> DescriptorsWithDocsCases => ToTheoryData(DescriptorsWithDocs);
 
-    private static DirectoryInfo SolutionDirectory => SolutionFile.Find("IDisposableAnalyzers.sln")
-                                                                  .Directory;
+    private static DirectoryInfo SolutionDirectory => RepoRoot.Directory;
 
     private static DirectoryInfo DocumentsDirectory => SolutionDirectory.EnumerateDirectories("documentation", SearchOption.TopDirectoryOnly)
                                                                         .Single();

@@ -23,7 +23,7 @@ public sealed class AllAnalyzersValid : IClassFixture<AllAnalyzersValid.Cache>
 
     // ReSharper disable once InconsistentNaming
     private static readonly Solution ValidCode = CodeFactory.CreateSolution(
-        ProjectFile.Find("ValidCode.Web.csproj"),
+        RepoRoot.Csproj("ValidCode.Web.csproj"),
         settings: WebSettings.Exe);
 
     public static TheoryData<Type> AnalyzerCases

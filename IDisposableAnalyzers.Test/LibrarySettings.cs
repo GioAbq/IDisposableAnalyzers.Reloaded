@@ -1,4 +1,4 @@
-﻿namespace IDisposableAnalyzers.Test;
+namespace IDisposableAnalyzers.Test;
 
 using Gu.Roslyn.Asserts;
 

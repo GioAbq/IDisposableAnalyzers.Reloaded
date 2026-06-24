@@ -20,12 +20,12 @@ public sealed class AllAnalyzersValid : IClassFixture<AllAnalyzersValid.Cache>
         .ToImmutableArray();
 
     private static readonly Solution AnalyzersCode = CodeFactory.CreateSolution(
-        ProjectFile.Find("IDisposableAnalyzers.csproj"),
+        RepoRoot.Csproj("IDisposableAnalyzers.csproj"),
         settings: Settings.Default.WithCompilationOptions(x => x.WithSuppressedDiagnostics("CS1701")));
 
     // ReSharper disable once InconsistentNaming
     private static readonly Solution ValidCode = CodeFactory.CreateSolution(
-        ProjectFile.Find("ValidCode.csproj"),
+        RepoRoot.Csproj("ValidCode.csproj"),
         settings: Settings.Default.WithCompilationOptions(x => x.WithSuppressedDiagnostics("CS1701")));
 
     public static TheoryData<Type> AnalyzerCases

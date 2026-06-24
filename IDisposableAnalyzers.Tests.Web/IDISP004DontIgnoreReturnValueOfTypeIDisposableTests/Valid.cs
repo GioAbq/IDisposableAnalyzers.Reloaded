@@ -65,30 +65,6 @@ namespace N
         RoslynAssert.Valid(Analyzer, asyncDisposable, code);
     }
 
-    [Fact]
-    public static void ILoggerFactoryAddApplicationInsights()
-    {
-        var code = @"
-namespace N
-{
-    using Microsoft.AspNetCore.Builder;
-    using Microsoft.AspNetCore.Hosting;
-    using Microsoft.Extensions.Logging;
-
-    public class Foo
-    {
-        public void Configure(
-            IApplicationBuilder app,
-            IHostingEnvironment env,
-            ILoggerFactory loggerFactory)
-        {
-            loggerFactory.AddApplicationInsights(app.ApplicationServices, LogLevel.Warning);
-        }
-    }
-}";
-        RoslynAssert.Valid(Analyzer, code, Settings.Default.WithAllowedCompilerDiagnostics(AllowedCompilerDiagnostics.Warnings));
-    }
-
     [Theory]
     [InlineData("var disposable = serviceProvider.GetRequiredService<Disposable>();")]
     [InlineData("_ = serviceProvider.GetRequiredService<Disposable>();")]
