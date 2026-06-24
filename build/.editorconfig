@@ -1,0 +1,4 @@
+root = true
+
+[*]
+dotnet_diagnostic.severity = none

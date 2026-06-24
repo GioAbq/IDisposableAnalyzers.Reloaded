@@ -1,0 +1,3 @@
+<Project>
+  <!-- Isolate the NUKE build project from any repository-wide MSBuild customisation. -->
+</Project>

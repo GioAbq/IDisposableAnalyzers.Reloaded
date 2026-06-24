@@ -28,7 +28,6 @@
 
   <PropertyGroup>
     <PackageId>IDisposableAnalyzers.Reloaded</PackageId>
-    <Version>5.0.0</Version>
     <Title>IDisposableAnalyzers.Reloaded</Title>
     <DevelopmentDependency>true</DevelopmentDependency>
     <Authors>Jan Abramek</Authors>
@@ -147,6 +146,7 @@
 
   <ItemGroup>
     <PackageReference Include="Gu.Analyzers" Version="2.0.3" PrivateAssets="all" />
+    <PackageReference Include="GitVersion.MsBuild" Version="6.7.0" PrivateAssets="all" />
     <PackageReference Include="Gu.Roslyn.Extensions.Source" Version="0.17.1" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.5.0" />
     <PackageReference Include="StyleCop.Analyzers" Version="1.2.0-beta.507" PrivateAssets="all" />

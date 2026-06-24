@@ -4,6 +4,9 @@
     <File Path=".gitattributes" />
     <File Path=".gitignore" />
   </Folder>
+  <Folder Name="/build/">
+    <Project Path="build/_build.csproj" />
+  </Folder>
   <Folder Name="/docs/">
     <File Path="documentation/IDISP001.md" />
     <File Path="documentation/IDISP002.md" />
