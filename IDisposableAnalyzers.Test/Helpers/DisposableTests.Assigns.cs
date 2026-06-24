@@ -30,8 +30,8 @@ namespace N
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindParameter("IDisposable disposable");
             var symbol = semanticModel.GetDeclaredSymbol(value, CancellationToken.None);
-            Assert.Equal(true, LocalOrParameter.TryCreate(symbol, out var localOrParameter));
-            Assert.Equal(false, Disposable.Assigns(localOrParameter, semanticModel, CancellationToken.None, out _));
+            Assert.True(LocalOrParameter.TryCreate(symbol, out var localOrParameter));
+            Assert.False(Disposable.Assigns(localOrParameter, semanticModel, CancellationToken.None, out _));
         }
 
         [Fact]
@@ -55,8 +55,8 @@ namespace N
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindParameter("IDisposable disposable");
             var symbol = semanticModel.GetDeclaredSymbol(value, CancellationToken.None);
-            Assert.Equal(true, LocalOrParameter.TryCreate(symbol, out var localOrParameter));
-            Assert.Equal(false, Disposable.Assigns(localOrParameter, semanticModel, CancellationToken.None, out _));
+            Assert.True(LocalOrParameter.TryCreate(symbol, out var localOrParameter));
+            Assert.False(Disposable.Assigns(localOrParameter, semanticModel, CancellationToken.None, out _));
         }
 
         [Fact]
@@ -82,8 +82,8 @@ namespace N
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindParameter("IDisposable disposable");
             var symbol = semanticModel.GetDeclaredSymbol(value, CancellationToken.None);
-            Assert.Equal(true, LocalOrParameter.TryCreate(symbol, out var localOrParameter));
-            Assert.Equal(true, Disposable.Assigns(localOrParameter, semanticModel, CancellationToken.None, out var field));
+            Assert.True(LocalOrParameter.TryCreate(symbol, out var localOrParameter));
+            Assert.True(Disposable.Assigns(localOrParameter, semanticModel, CancellationToken.None, out var field));
             Assert.Equal("N.C.disposable", field.Symbol.ToString());
         }
 
@@ -115,8 +115,8 @@ namespace N
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindParameter("IDisposable disposable");
             var symbol = semanticModel.GetDeclaredSymbol(value, CancellationToken.None);
-            Assert.Equal(true, LocalOrParameter.TryCreate(symbol, out var localOrParameter));
-            Assert.Equal(true, Disposable.Assigns(localOrParameter, semanticModel, CancellationToken.None, out var field));
+            Assert.True(LocalOrParameter.TryCreate(symbol, out var localOrParameter));
+            Assert.True(Disposable.Assigns(localOrParameter, semanticModel, CancellationToken.None, out var field));
             Assert.Equal("N.C.disposable", field.Symbol.ToString());
         }
 
@@ -144,8 +144,8 @@ namespace N
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindParameter("IDisposable disposable");
             var symbol = semanticModel.GetDeclaredSymbol(value, CancellationToken.None);
-            Assert.Equal(true, LocalOrParameter.TryCreate(symbol, out var localOrParameter));
-            Assert.Equal(true, Disposable.Assigns(localOrParameter, semanticModel, CancellationToken.None, out var field));
+            Assert.True(LocalOrParameter.TryCreate(symbol, out var localOrParameter));
+            Assert.True(Disposable.Assigns(localOrParameter, semanticModel, CancellationToken.None, out var field));
             Assert.Equal("N.C.disposable", field.Symbol.ToString());
         }
 
@@ -172,8 +172,8 @@ namespace N
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindParameter("IDisposable disposable");
             var symbol = semanticModel.GetDeclaredSymbol(value, CancellationToken.None);
-            Assert.Equal(true, LocalOrParameter.TryCreate(symbol, out var localOrParameter));
-            Assert.Equal(true, Disposable.Assigns(localOrParameter, semanticModel, CancellationToken.None, out var field));
+            Assert.True(LocalOrParameter.TryCreate(symbol, out var localOrParameter));
+            Assert.True(Disposable.Assigns(localOrParameter, semanticModel, CancellationToken.None, out var field));
             Assert.Equal("N.C.Disposable", field.Symbol.ToString());
         }
 
@@ -205,8 +205,8 @@ namespace N
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindParameter("IDisposable disposable");
             var symbol = semanticModel.GetDeclaredSymbol(value, CancellationToken.None);
-            Assert.Equal(true, LocalOrParameter.TryCreate(symbol, out var localOrParameter));
-            Assert.Equal(true, Disposable.Assigns(localOrParameter, semanticModel, CancellationToken.None, out var field));
+            Assert.True(LocalOrParameter.TryCreate(symbol, out var localOrParameter));
+            Assert.True(Disposable.Assigns(localOrParameter, semanticModel, CancellationToken.None, out var field));
             Assert.Equal("N.C.Disposable", field.Symbol.ToString());
         }
 
@@ -235,8 +235,8 @@ namespace N
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindParameter("IDisposable disposable");
             var symbol = semanticModel.GetDeclaredSymbol(value, CancellationToken.None);
-            Assert.Equal(true, LocalOrParameter.TryCreate(symbol, out var localOrParameter));
-            Assert.Equal(true, Disposable.Assigns(localOrParameter, semanticModel, CancellationToken.None, out var field));
+            Assert.True(LocalOrParameter.TryCreate(symbol, out var localOrParameter));
+            Assert.True(Disposable.Assigns(localOrParameter, semanticModel, CancellationToken.None, out var field));
             Assert.Equal("N.C.Disposable", field.Symbol.ToString());
         }
 
@@ -275,7 +275,7 @@ namespace N
             var compilation = CSharpCompilation.Create("test", new[] { syntaxTree }, Settings.Default.MetadataReferences);
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindExpression("File.OpenRead(fileName)");
-            Assert.Equal(true, Disposable.Assigns(value, semanticModel, CancellationToken.None, out var fieldOrProperty));
+            Assert.True(Disposable.Assigns(value, semanticModel, CancellationToken.None, out var fieldOrProperty));
             Assert.Equal("disposable", fieldOrProperty.Name);
         }
 
@@ -315,7 +315,7 @@ namespace N
             var compilation = CSharpCompilation.Create("test", new[] { syntaxTree }, Settings.Default.MetadataReferences);
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindExpression("File.OpenRead(fileName)");
-            Assert.Equal(true, Disposable.Assigns(value, semanticModel, CancellationToken.None, out var fieldOrProperty));
+            Assert.True(Disposable.Assigns(value, semanticModel, CancellationToken.None, out var fieldOrProperty));
             Assert.Equal("disposable", fieldOrProperty.Name);
         }
     }

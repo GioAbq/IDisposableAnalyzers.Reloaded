@@ -117,6 +117,7 @@ namespace ProjectX.Commands
             RoslynAssert.NoAnalyzerDiagnostics(Analyzer, viewModelBaseCode, popupViewModelCode, closePopupCommandCode);
         }
 
+        [Fact(Skip = "Parked repro: never ran in the original suite (no test attribute); the analyzer currently reports a diagnostic here (unresolved).")]
         public static void Issue150()
         {
             var code = @"

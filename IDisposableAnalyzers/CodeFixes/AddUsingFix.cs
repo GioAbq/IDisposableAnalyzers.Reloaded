@@ -132,7 +132,7 @@ internal class AddUsingFix : DocumentEditorCodeFixProvider
         }
     }
 
-    private static IReadOnlyList<StatementSyntax> StatementsAfter(StatementSyntax statement)
+    private static StatementSyntax[] StatementsAfter(StatementSyntax statement)
     {
         return statement switch
         {

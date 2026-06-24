@@ -34,7 +34,7 @@ namespace N
         using var walker = ConstructorsWalker.Borrow(type, semanticModel, CancellationToken.None);
         var actual = string.Join(", ", walker.NonPrivateCtors.Select(c => c.ToString().Split(new[] { "\n", "\r\n" }, StringSplitOptions.RemoveEmptyEntries)[0]));
         Assert.Equal("internal C(), internal C(string text)", actual);
-        Assert.Equal(0, walker.ObjectCreations.Count);
+        Assert.Empty(walker.ObjectCreations);
     }
 
     [Fact]
@@ -61,7 +61,7 @@ namespace N
         using var pooled = ConstructorsWalker.Borrow(type, semanticModel, CancellationToken.None);
         var actual = string.Join(", ", pooled.NonPrivateCtors.Select(c => c.ToString().Split(new[] { "\n", "\r\n" }, StringSplitOptions.RemoveEmptyEntries)[0]));
         Assert.Equal("internal C(string text)", actual);
-        Assert.Equal(0, pooled.ObjectCreations.Count);
+        Assert.Empty(pooled.ObjectCreations);
     }
 
     [Fact]

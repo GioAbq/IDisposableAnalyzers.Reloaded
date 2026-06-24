@@ -20,5 +20,21 @@ dotnet_diagnostic.CA1716.severity = none
 # CA1724: The type name Diagnostics conflicts in whole or in part with the namespace name 'System.Diagnostics' defined in the .NET Framework. Rename the type to eliminate the conflict.
 dotnet_diagnostic.CA1724.severity = none
 
+# --- Test-project rule config (relaxed for test code; the analyzer product stays strict) ---
+# xUnit1051: CancellationToken.None is idiomatic for synchronous analyzer-helper unit tests; TestContext.Current.CancellationToken adds nothing.
+dotnet_diagnostic.xUnit1051.severity = none
+# CA1515: xUnit requires public test classes, so they cannot be made internal.
+dotnet_diagnostic.CA1515.severity = none
+# SA1402: test fixtures group related test classes (Valid/Diagnostics variants) in one file by design.
+dotnet_diagnostic.SA1402.severity = none
+# CA1861: constant array arguments are fine in test data.
+dotnet_diagnostic.CA1861.severity = none
+# GU0009: boolean test arguments are self-explanatory in context.
+dotnet_diagnostic.GU0009.severity = none
+# SA1201/SA1202: member-ordering is relaxed for test code (fixtures lead with the abstract Analyzer property by design;
+# private helpers sit next to their use). Consistent with SA1203 already disabled above.
+dotnet_diagnostic.SA1201.severity = none
+dotnet_diagnostic.SA1202.severity = none
+
 
 

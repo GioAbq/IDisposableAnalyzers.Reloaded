@@ -38,7 +38,7 @@ namespace N
             var compilation = CSharpCompilation.Create("test", new[] { syntaxTree }, Settings.Default.MetadataReferences);
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindAssignmentExpression("this.disposable = new Disposable()").Left;
-            Assert.Equal(false, Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
+            Assert.False(Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
         }
 
         [Fact]
@@ -73,7 +73,7 @@ namespace N
             var compilation = CSharpCompilation.Create("test", new[] { syntaxTree }, Settings.Default.MetadataReferences);
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindAssignmentExpression("disposable = new Disposable()").Left;
-            Assert.Equal(true, Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
+            Assert.True(Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
         }
 
         [Fact]
@@ -104,7 +104,7 @@ namespace N
             var compilation = CSharpCompilation.Create("test", new[] { syntaxTree }, Settings.Default.MetadataReferences);
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindAssignmentExpression("disposable = new Disposable()").Left;
-            Assert.Equal(false, Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
+            Assert.False(Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
         }
 
         [Fact]
@@ -138,7 +138,7 @@ namespace N
             var compilation = CSharpCompilation.Create("test", new[] { syntaxTree }, Settings.Default.MetadataReferences);
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindAssignmentExpression("disposable = new Disposable()").Left;
-            Assert.Equal(false, Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
+            Assert.False(Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
         }
 
         [Fact]
@@ -172,7 +172,7 @@ namespace N
             var compilation = CSharpCompilation.Create("test", new[] { syntaxTree }, Settings.Default.MetadataReferences);
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindAssignmentExpression("disposable = new Disposable()").Left;
-            Assert.Equal(true, Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
+            Assert.True(Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
         }
 
         [Fact]
@@ -204,7 +204,7 @@ namespace N
             var compilation = CSharpCompilation.Create("test", new[] { syntaxTree }, Settings.Default.MetadataReferences);
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindAssignmentExpression("this.stream = null").Left;
-            Assert.Equal(true, Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
+            Assert.True(Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
         }
 
         [Fact]
@@ -236,7 +236,7 @@ namespace N
             var compilation = CSharpCompilation.Create("test", new[] { syntaxTree }, Settings.Default.MetadataReferences);
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindAssignmentExpression("this.Stream = null").Left;
-            Assert.Equal(true, Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
+            Assert.True(Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
         }
 
         [Fact]
@@ -266,7 +266,7 @@ namespace N
             var compilation = CSharpCompilation.Create("test", new[] { syntaxTree }, Settings.Default.MetadataReferences);
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindAssignmentExpression("stream = null").Left;
-            Assert.Equal(false, Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
+            Assert.False(Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
         }
 
         [Fact]
@@ -297,7 +297,7 @@ namespace N
             var compilation = CSharpCompilation.Create("test", new[] { syntaxTree }, Settings.Default.MetadataReferences);
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindAssignmentExpression("stream = default(Stream)").Left;
-            Assert.Equal(true, Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
+            Assert.True(Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
         }
 
         [Fact]
@@ -328,7 +328,7 @@ namespace N
             var compilation = CSharpCompilation.Create("test", new[] { syntaxTree }, Settings.Default.MetadataReferences);
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindAssignmentExpression("stream = null").Left;
-            Assert.Equal(false, Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
+            Assert.False(Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
         }
 
         [Fact]
@@ -360,7 +360,7 @@ namespace N
             var compilation = CSharpCompilation.Create("test", new[] { syntaxTree }, Settings.Default.MetadataReferences);
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindAssignmentExpression("stream = default(Stream)").Left;
-            Assert.Equal(true, Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
+            Assert.True(Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
         }
 
         [Fact]
@@ -381,7 +381,7 @@ namespace N
             var compilation = CSharpCompilation.Create("test", new[] { syntaxTree }, Settings.Default.MetadataReferences);
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindAssignmentExpression("disposable = File.OpenRead(string.Empty)").Left;
-            Assert.Equal(false, Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
+            Assert.False(Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
         }
 
         [Fact]
@@ -469,7 +469,7 @@ namespace N
             var compilation = CSharpCompilation.Create("test", new[] { syntaxTree }, Settings.Default.MetadataReferences);
             var semanticModel = compilation.GetSemanticModel(syntaxTree);
             var value = syntaxTree.FindAssignmentExpression("this.P1 = null;").Left;
-            Assert.Equal(false, Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
+            Assert.False(Disposable.IsAlreadyAssignedWithCreated(value, semanticModel, CancellationToken.None, out _));
         }
     }
 }

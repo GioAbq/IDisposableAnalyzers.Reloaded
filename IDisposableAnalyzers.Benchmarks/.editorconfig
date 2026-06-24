@@ -13,4 +13,8 @@ dotnet_diagnostic.CA1822.severity = none
 dotnet_analyzer_diagnostic.category-StyleCop.CSharp.DocumentationRules.severity = none
 # SA0001: XML comment analysis is disabled due to project configuration
 dotnet_diagnostic.SA0001.severity = none
+# CA1861: constant array arguments are fine in benchmark setup code.
+dotnet_diagnostic.CA1861.severity = none
+# CA1515: BenchmarkDotNet requires public benchmark types.
+dotnet_diagnostic.CA1515.severity = none
 

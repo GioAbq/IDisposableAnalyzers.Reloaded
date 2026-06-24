@@ -8,6 +8,7 @@ using Xunit;
 public abstract partial class Valid
 {
     protected abstract DiagnosticAnalyzer Analyzer { get; }
+
     private static readonly DiagnosticDescriptor Descriptor = Descriptors.IDISP003DisposeBeforeReassigning;
 
     private const string DisposableCode = @"

@@ -46,6 +46,7 @@ namespace N
         var method = semanticModel.GetDeclaredSymbol(syntaxTree.FindClassDeclaration("C"));
         Assert.Equal("N.C.Dispose()", DisposeMethod.Find(method, compilation, search).ToString());
     }
+
     [Theory(Skip="Not sure if we want to find explicit.")]
     [InlineData(Search.TopLevel)]
     [InlineData(Search.Recursive)]

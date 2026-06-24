@@ -289,6 +289,7 @@ namespace N
 }";
         RoslynAssert.Valid(Analyzer, Disposable, code);
     }
+
     [Fact(Skip="Temp")]
     public void LocalAssignedWithFileOpenReadDisposeWith()
     {

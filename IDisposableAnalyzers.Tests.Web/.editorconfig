@@ -14,3 +14,20 @@ dotnet_diagnostic.SA0001.severity = none
 # SA1203: Constant fields should appear before non-constant fields
 dotnet_diagnostic.SA1203.severity = none
 
+# --- Test-project rule config (relaxed for test code; the analyzer product stays strict) ---
+# xUnit1051: CancellationToken.None is idiomatic for synchronous analyzer-helper unit tests.
+dotnet_diagnostic.xUnit1051.severity = none
+# CA1515: xUnit requires public test classes, so they cannot be made internal.
+dotnet_diagnostic.CA1515.severity = none
+# SA1402: test fixtures group related test classes in one file by design.
+dotnet_diagnostic.SA1402.severity = none
+# CA1724: type names intentionally mirror the analyzer namespace structure.
+dotnet_diagnostic.CA1724.severity = none
+# CA1861: constant array arguments are fine in test data.
+dotnet_diagnostic.CA1861.severity = none
+# GU0009: boolean test arguments are self-explanatory in context.
+dotnet_diagnostic.GU0009.severity = none
+# SA1201/SA1202: member-ordering is relaxed for test code (consistent with SA1203 already disabled above).
+dotnet_diagnostic.SA1201.severity = none
+dotnet_diagnostic.SA1202.severity = none
+

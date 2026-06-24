@@ -31,7 +31,7 @@ namespace N
         var semanticModel = compilation.GetSemanticModel(syntaxTree);
         var declaration = syntaxTree.FindFieldDeclaration("stream");
         var symbol = semanticModel.GetDeclaredSymbolSafe(declaration, CancellationToken.None);
-        Assert.Equal(true, DisposableMember.IsDisposed(new FieldOrPropertyAndDeclaration(symbol, declaration), semanticModel, CancellationToken.None));
+        Assert.True(DisposableMember.IsDisposed(new FieldOrPropertyAndDeclaration(symbol, declaration), semanticModel, CancellationToken.None));
     }
 
     [Fact]
@@ -67,7 +67,7 @@ namespace N
         var semanticModel = compilation.GetSemanticModel(syntaxTree);
         var declaration = syntaxTree.FindFieldDeclaration("stream");
         var symbol = semanticModel.GetDeclaredSymbolSafe(declaration, CancellationToken.None);
-        Assert.Equal(true, DisposableMember.IsDisposed(new FieldOrPropertyAndDeclaration(symbol, declaration), semanticModel, CancellationToken.None));
+        Assert.True(DisposableMember.IsDisposed(new FieldOrPropertyAndDeclaration(symbol, declaration), semanticModel, CancellationToken.None));
     }
 
     [Fact]
@@ -94,7 +94,7 @@ namespace N
         var declaration = syntaxTree.FindFieldDeclaration("stream");
         var symbol = semanticModel.GetDeclaredSymbolSafe(declaration, CancellationToken.None);
         var field = new FieldOrPropertyAndDeclaration(symbol, declaration);
-        Assert.Equal(true, DisposableMember.IsDisposed(field, semanticModel, CancellationToken.None));
+        Assert.True(DisposableMember.IsDisposed(field, semanticModel, CancellationToken.None));
     }
 
     [Theory]
@@ -124,6 +124,6 @@ namespace N
         var semanticModel = compilation.GetSemanticModel(syntaxTree);
         var declaration = syntaxTree.FindFieldDeclaration("stream");
         var symbol = semanticModel.GetDeclaredSymbolSafe(declaration, CancellationToken.None);
-        Assert.Equal(true, DisposableMember.IsDisposed(new FieldOrPropertyAndDeclaration(symbol, declaration), semanticModel, CancellationToken.None));
+        Assert.True(DisposableMember.IsDisposed(new FieldOrPropertyAndDeclaration(symbol, declaration), semanticModel, CancellationToken.None));
     }
 }

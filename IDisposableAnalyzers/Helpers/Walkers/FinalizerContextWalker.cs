@@ -166,7 +166,7 @@ internal sealed class FinalizerContextWalker : RecursiveWalker<FinalizerContextW
         {
         }
 
-        internal IReadOnlyList<SyntaxNode> UsedReferenceTypes => this.usedReferenceTypes;
+        internal List<SyntaxNode> UsedReferenceTypes => this.usedReferenceTypes;
 
         public override void VisitIdentifierName(IdentifierNameSyntax node)
         {

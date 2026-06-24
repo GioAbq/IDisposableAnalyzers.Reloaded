@@ -34,19 +34,19 @@ internal class MethodReturnValuesAnalyzer : DiagnosticAnalyzer
             }
         }
 
-        bool IsCreated(ExpressionSyntax expression)
+        bool IsCreated(ExpressionSyntax? expression)
         {
-            return Disposable.IsCreation(expression, context.SemanticModel, context.CancellationToken);
+            return expression is { } && Disposable.IsCreation(expression, context.SemanticModel, context.CancellationToken);
         }
 
-        bool IsCachedOrInjected(ExpressionSyntax expression)
+        bool IsCachedOrInjected(ExpressionSyntax? expression)
         {
-            return Disposable.IsCachedOrInjected(expression, expression, context.SemanticModel, context.CancellationToken);
+            return expression is { } && Disposable.IsCachedOrInjected(expression, expression, context.SemanticModel, context.CancellationToken);
         }
 
-        bool IsNop(ExpressionSyntax expression)
+        bool IsNop(ExpressionSyntax? expression)
         {
-            return Disposable.IsNop(expression, context.SemanticModel, context.CancellationToken);
+            return expression is { } && Disposable.IsNop(expression, context.SemanticModel, context.CancellationToken);
         }
     }
 }

@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <!-- Zero-warning policy: every compiler/analyzer warning fails the build.
+         The NUKE build project under build/ is excluded by its own build/Directory.Build.props,
+         which stops MSBuild's upward Directory.Build.props import walk. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

@@ -656,6 +656,7 @@ namespace N
 }";
         RoslynAssert.Valid(Analyzer, code);
     }
+
     [Theory(Skip="Dunno about this.")]
     [InlineData("action(stream)")]
     [InlineData("action.Invoke(stream)")]

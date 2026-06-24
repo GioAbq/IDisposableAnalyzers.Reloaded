@@ -14,6 +14,9 @@
 
   <ItemGroup>
     <PackageReference Include="Nuke.Common" Version="10.1.0" />
+    <!-- Security pins for Nuke.Common transitives (dev-only build tool, never shipped). -->
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.9" />
+    <PackageReference Include="NuGet.Packaging" Version="7.6.0" />
   </ItemGroup>
 
 </Project>

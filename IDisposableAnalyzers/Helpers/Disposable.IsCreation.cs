@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 using System.Threading;
 
 using Gu.Roslyn.AnalyzerExtensions;
@@ -95,7 +96,7 @@ internal static partial class Disposable
         bool IsReturnedBefore(ExpressionSyntax expression)
         {
             if (expression.TryFirstAncestor(out BlockSyntax? block) &&
-                block.Statements.TryFirstOfType(out ReturnStatementSyntax _))
+                block.Statements.Any(x => x is ReturnStatementSyntax))
             {
                 if (expression.TryFirstAncestor<ForEachStatementSyntax>(out _) ||
                     expression.TryFirstAncestor<ForStatementSyntax>(out _) ||
@@ -105,7 +106,7 @@ internal static partial class Disposable
                 }
 
                 return !block.Contains(disposable) &&
-                       block.SharesAncestor(disposable, out MemberDeclarationSyntax _);
+                       block.SharesAncestor(disposable, out MemberDeclarationSyntax? _);
             }
 
             return false;

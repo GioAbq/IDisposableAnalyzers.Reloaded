@@ -11,9 +11,9 @@ using System.Linq;
 /// </summary>
 internal static class RepoRoot
 {
-    public static DirectoryInfo Directory { get; } = Find();
+    internal static DirectoryInfo Directory { get; } = Find();
 
-    public static FileInfo Csproj(string name) =>
+    internal static FileInfo Csproj(string name) =>
         Directory.EnumerateFiles(name, SearchOption.AllDirectories)
                  .First(f => !f.FullName.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}", StringComparison.Ordinal) &&
                              !f.FullName.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal));
