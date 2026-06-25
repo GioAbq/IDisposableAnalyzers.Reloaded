@@ -14,7 +14,7 @@ public class UsingConnectionFactory
 
     public void M()
     {
-        this.connectionFactory.CreateConnection(string.Empty).Dispose();
-        this.connectionFactory.CreateConnection(string.Empty)?.Dispose();
+        connectionFactory.CreateConnection(string.Empty).Dispose();
+        connectionFactory.CreateConnection(string.Empty)?.Dispose();
     }
 }

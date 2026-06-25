@@ -12,25 +12,25 @@ public sealed class Lazy : IDisposable
 
     public Lazy(IDisposable? injected)
     {
-        this.Disposable = injected ?? (this.created = new Disposable());
+        Disposable = injected ?? (created = new Disposable());
     }
 
     public IDisposable Disposable { get; }
 
-    public IDisposable LazyDisposable => this.lazyDisposable ?? (this.lazyDisposable = new Disposable());
+    public IDisposable LazyDisposable => lazyDisposable ?? (lazyDisposable = new Disposable());
     
-    public IDisposable CompoundLazyDisposable => this.compoundLazyDisposable ??= new Disposable();
+    public IDisposable CompoundLazyDisposable => compoundLazyDisposable ??= new Disposable();
 
     public void Dispose()
     {
-        if (this.disposed)
+        if (disposed)
         {
             return;
         }
 
-        this.disposed = true;
-        this.created?.Dispose();
-        this.lazyDisposable?.Dispose();
-        this.compoundLazyDisposable?.Dispose();
+        disposed = true;
+        created?.Dispose();
+        lazyDisposable?.Dispose();
+        compoundLazyDisposable?.Dispose();
     }
 }

@@ -10,22 +10,22 @@ public abstract class AbstractFooBase : IDisposable
 
     public void Dispose()
     {
-        this.Dispose(true);
+        Dispose(true);
         GC.SuppressFinalize(this);
     }
 
     protected virtual void Dispose(bool disposing)
     {
-        if (this.disposed)
+        if (disposed)
         {
             return;
         }
 
-        this.disposed = true;
+        disposed = true;
 
         if (disposing)
         {
-            this.stream.Dispose();
+            stream.Dispose();
         }
     }
 }

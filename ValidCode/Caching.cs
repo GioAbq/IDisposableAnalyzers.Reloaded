@@ -16,7 +16,7 @@ internal class Caching
 
     public long Bar1()
     {
-        var stream = this.cache.GetOrAdd(1, _ => File.OpenRead(string.Empty));
+        var stream = cache.GetOrAdd(1, _ => File.OpenRead(string.Empty));
         return stream.Length;
     }
 }

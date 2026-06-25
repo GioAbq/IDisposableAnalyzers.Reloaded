@@ -22,28 +22,28 @@ internal sealed class ConstructorsWalker : PooledWalker<ConstructorsWalker>
     {
     }
 
-    internal IReadOnlyList<ConstructorDeclarationSyntax> NonPrivateCtors => this.nonPrivateCtors;
+    internal IReadOnlyList<ConstructorDeclarationSyntax> NonPrivateCtors => nonPrivateCtors;
 
-    internal IReadOnlyList<ObjectCreationExpressionSyntax> ObjectCreations => this.objectCreations;
+    internal IReadOnlyList<ObjectCreationExpressionSyntax> ObjectCreations => objectCreations;
 
-    internal IReadOnlyList<ConstructorInitializerSyntax> Initializers => this.initializers;
+    internal IReadOnlyList<ConstructorInitializerSyntax> Initializers => initializers;
 
     internal ConstructorDeclarationSyntax? Default { get; private set; }
 
-    private INamedTypeSymbol Type => this.type ??= (INamedTypeSymbol)this.semanticModel.GetDeclaredSymbolSafe(this.context, this.cancellationToken)!;
+    private INamedTypeSymbol Type => type ??= (INamedTypeSymbol)semanticModel.GetDeclaredSymbolSafe(context, cancellationToken)!;
 
     public override void VisitConstructorDeclaration(ConstructorDeclarationSyntax node)
     {
-        if (ReferenceEquals(this.context, node.Parent))
+        if (ReferenceEquals(context, node.Parent))
         {
             if (!node.Modifiers.Any(SyntaxKind.PrivateKeyword))
             {
-                this.nonPrivateCtors.Add(node);
+                nonPrivateCtors.Add(node);
             }
 
             if (node.ParameterList.Parameters.Count == 0)
             {
-                this.Default = node;
+                Default = node;
             }
         }
 
@@ -53,27 +53,27 @@ internal sealed class ConstructorsWalker : PooledWalker<ConstructorsWalker>
     public override void VisitObjectCreationExpression(ObjectCreationExpressionSyntax node)
     {
         if (node.Type is SimpleNameSyntax typeName &&
-            typeName.Identifier.ValueText == this.context.Identifier.ValueText)
+            typeName.Identifier.ValueText == context.Identifier.ValueText)
         {
-            if (this.semanticModel.TryGetSymbol(node, this.cancellationToken, out var ctor) &&
-                TypeSymbolComparer.Equal(this.Type, ctor.ContainingType))
+            if (semanticModel.TryGetSymbol(node, cancellationToken, out var ctor) &&
+                TypeSymbolComparer.Equal(Type, ctor.ContainingType))
             {
-                this.objectCreations.Add(node);
+                objectCreations.Add(node);
             }
         }
         else if (node.Type is QualifiedNameSyntax qualifiedName &&
-                 qualifiedName.Right.Identifier.ValueText == this.context.Identifier.ValueText)
+                 qualifiedName.Right.Identifier.ValueText == context.Identifier.ValueText)
         {
-            if (this.semanticModel.TryGetSymbol(node, this.cancellationToken, out var ctor) &&
-                TypeSymbolComparer.Equal(this.Type, ctor.ContainingType))
+            if (semanticModel.TryGetSymbol(node, cancellationToken, out var ctor) &&
+                TypeSymbolComparer.Equal(Type, ctor.ContainingType))
             {
-                this.objectCreations.Add(node);
+                objectCreations.Add(node);
             }
         }
-        else if (this.semanticModel.TryGetSymbol(node, this.cancellationToken, out var ctor) &&
-                 TypeSymbolComparer.Equal(this.Type, ctor.ContainingType))
+        else if (semanticModel.TryGetSymbol(node, cancellationToken, out var ctor) &&
+                 TypeSymbolComparer.Equal(Type, ctor.ContainingType))
         {
-            this.objectCreations.Add(node);
+            objectCreations.Add(node);
         }
 
         base.VisitObjectCreationExpression(node);
@@ -81,9 +81,9 @@ internal sealed class ConstructorsWalker : PooledWalker<ConstructorsWalker>
 
     public override void VisitConstructorInitializer(ConstructorInitializerSyntax node)
     {
-        if (node.Parent?.Parent == this.context)
+        if (node.Parent?.Parent == context)
         {
-            this.initializers.Add(node);
+            initializers.Add(node);
         }
 
         base.VisitConstructorInitializer(node);
@@ -138,13 +138,13 @@ internal sealed class ConstructorsWalker : PooledWalker<ConstructorsWalker>
 
     protected override void Clear()
     {
-        this.nonPrivateCtors.Clear();
-        this.objectCreations.Clear();
-        this.initializers.Clear();
-        this.Default = null!;
-        this.semanticModel = null!;
-        this.cancellationToken = CancellationToken.None;
-        this.type = null!;
-        this.context = null!;
+        nonPrivateCtors.Clear();
+        objectCreations.Clear();
+        initializers.Clear();
+        Default = null!;
+        semanticModel = null!;
+        cancellationToken = CancellationToken.None;
+        type = null!;
+        context = null!;
     }
 }

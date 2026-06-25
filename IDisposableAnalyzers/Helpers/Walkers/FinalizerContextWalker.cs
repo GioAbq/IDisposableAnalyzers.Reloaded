@@ -18,13 +18,13 @@ internal sealed class FinalizerContextWalker : RecursiveWalker<FinalizerContextW
     {
     }
 
-    internal IReadOnlyList<SyntaxNode> UsedReferenceTypes => this.usedReferenceTypes;
+    internal IReadOnlyList<SyntaxNode> UsedReferenceTypes => usedReferenceTypes;
 
     public override void VisitIfStatement(IfStatementSyntax node)
     {
         if (IsParameter(node.Condition))
         {
-            this.Visit(node.Else);
+            Visit(node.Else);
         }
         else if (node.Condition is PrefixUnaryExpressionSyntax { Operand: IdentifierNameSyntax identifierName, OperatorToken.ValueText: "!" } &&
                  IsParameter(identifierName))
@@ -32,18 +32,18 @@ internal sealed class FinalizerContextWalker : RecursiveWalker<FinalizerContextW
             switch (node.Statement)
             {
                 case ReturnStatementSyntax _:
-                    this.returned = true;
+                    returned = true;
                     break;
                 case BlockSyntax block:
                     foreach (var statement in block.Statements)
                     {
                         if (statement is ReturnStatementSyntax)
                         {
-                            this.returned = true;
+                            returned = true;
                             return;
                         }
 
-                        this.Visit(statement);
+                        Visit(statement);
                     }
 
                     break;
@@ -86,18 +86,18 @@ internal sealed class FinalizerContextWalker : RecursiveWalker<FinalizerContextW
 
     public override void VisitIdentifierName(IdentifierNameSyntax node)
     {
-        if (!this.returned &&
+        if (!returned &&
             !IsAssignedNull(node) &&
             TypeSymbol() is { IsReferenceType: true, TypeKind: not TypeKind.Error })
         {
-            this.usedReferenceTypes.Add(node);
+            usedReferenceTypes.Add(node);
         }
 
         base.VisitIdentifierName(node);
 
         ITypeSymbol? TypeSymbol()
         {
-            return this.SemanticModel.GetSymbolSafe(node, this.CancellationToken) switch
+            return SemanticModel.GetSymbolSafe(node, CancellationToken) switch
             {
                 IFieldSymbol symbol => symbol.Type,
                 IPropertySymbol symbol => symbol.Type,
@@ -105,7 +105,7 @@ internal sealed class FinalizerContextWalker : RecursiveWalker<FinalizerContextW
                 IParameterSymbol symbol => symbol.Type,
                 ITypeSymbol => null,
                 //// Defaulting to returning the type for unhandled cases. This means we risk warning too much.
-                _ => this.SemanticModel.GetType(node, this.CancellationToken),
+                _ => SemanticModel.GetType(node, CancellationToken),
             };
         }
     }
@@ -135,8 +135,8 @@ internal sealed class FinalizerContextWalker : RecursiveWalker<FinalizerContextW
 
     protected override void Clear()
     {
-        this.usedReferenceTypes.Clear();
-        this.returned = false;
+        usedReferenceTypes.Clear();
+        returned = false;
         base.Clear();
     }
 
@@ -166,16 +166,16 @@ internal sealed class FinalizerContextWalker : RecursiveWalker<FinalizerContextW
         {
         }
 
-        internal List<SyntaxNode> UsedReferenceTypes => this.usedReferenceTypes;
+        internal List<SyntaxNode> UsedReferenceTypes => usedReferenceTypes;
 
         public override void VisitIdentifierName(IdentifierNameSyntax node)
         {
             if (!IsAssignedNull(node) &&
-                this.SemanticModel.TryGetType(node, this.CancellationToken, out var type) &&
+                SemanticModel.TryGetType(node, CancellationToken, out var type) &&
                 type.IsReferenceType &&
                 type.TypeKind != TypeKind.Error)
             {
-                this.usedReferenceTypes.Add(node);
+                usedReferenceTypes.Add(node);
             }
 
             base.VisitIdentifierName(node);
@@ -188,7 +188,7 @@ internal sealed class FinalizerContextWalker : RecursiveWalker<FinalizerContextW
 
         protected override void Clear()
         {
-            this.usedReferenceTypes.Clear();
+            usedReferenceTypes.Clear();
             base.Clear();
         }
     }

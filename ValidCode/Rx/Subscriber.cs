@@ -11,13 +11,13 @@ public sealed class Subscriber : IDisposable
     
     public Subscriber(NotifyPropertyChanged o)
     {
-        this.disposable = o.ObserveValue(x => x.Value)
+        disposable = o.ObserveValue(x => x.Value)
                            .Where(x => x.Value > 2)
                            .Subscribe(x => Console.WriteLine(x));
     }
 
     public void Dispose()
     {
-        this.disposable?.Dispose();
+        disposable?.Dispose();
     }
 }

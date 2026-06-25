@@ -11,8 +11,8 @@ internal class ValueTaskType : QualifiedType
     internal ValueTaskType()
         : base("System.Threading.Tasks.ValueTask")
     {
-        this.FromResult = new QualifiedMethod(this, nameof(this.FromResult));
-        this.ConfigureAwait = new QualifiedMethod(this, nameof(this.ConfigureAwait));
-        this.CompletedTask = new QualifiedProperty(this, nameof(this.CompletedTask));
+        FromResult = new QualifiedMethod(this, nameof(FromResult));
+        ConfigureAwait = new QualifiedMethod(this, nameof(ConfigureAwait));
+        CompletedTask = new QualifiedProperty(this, nameof(CompletedTask));
     }
 }

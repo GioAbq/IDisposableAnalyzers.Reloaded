@@ -9,15 +9,15 @@ public class AbstractFooImpl1 : AbstractFooBase
 
     protected override void Dispose(bool disposing)
     {
-        if (this.disposed)
+        if (disposed)
         {
             return;
         }
 
-        this.disposed = true;
+        disposed = true;
         if (disposing)
         {
-            this.stream.Dispose();
+            stream.Dispose();
         }
 
         base.Dispose(disposing);

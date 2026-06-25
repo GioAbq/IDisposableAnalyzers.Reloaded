@@ -22,7 +22,7 @@ internal sealed class ReturnValueWalker : PooledWalker<ReturnValueWalker>
     {
     }
 
-    internal IReadOnlyList<ExpressionSyntax> Values => this.values;
+    internal IReadOnlyList<ExpressionSyntax> Values => values;
 
     public override void Visit(SyntaxNode? node)
     {
@@ -48,13 +48,13 @@ internal sealed class ReturnValueWalker : PooledWalker<ReturnValueWalker>
     {
         if (node.Expression is { } expression)
         {
-            this.AddReturnValue(expression);
+            AddReturnValue(expression);
         }
     }
 
     public override void VisitArrowExpressionClause(ArrowExpressionClauseSyntax node)
     {
-        this.AddReturnValue(node.Expression);
+        AddReturnValue(node.Expression);
     }
 
     internal static ReturnValueWalker Borrow(SyntaxNode node, ReturnValueSearch search, SemanticModel semanticModel, CancellationToken cancellationToken)
@@ -100,24 +100,24 @@ internal sealed class ReturnValueWalker : PooledWalker<ReturnValueWalker>
 
     protected override void Clear()
     {
-        this.values.Clear();
-        this.assignedValueWalkers.Clear();
+        values.Clear();
+        assignedValueWalkers.Clear();
         //// ReSharper disable once ConstantConditionalAccessQualifier can be null due to hack
-        this.recursion?.Dispose();
-        this.recursion = null!;
+        recursion?.Dispose();
+        recursion = null!;
     }
 
     private void HandleInvocation(Target<InvocationExpressionSyntax, IMethodSymbol, SyntaxNode> target)
     {
         if (target is { Declaration: { } })
         {
-            using var recursive = this.Recursive(target);
+            using var recursive = Recursive(target);
             foreach (var value in recursive.values)
             {
-                this.AddReturnValue(value, target);
+                AddReturnValue(value, target);
             }
 
-            this.values.RemoveAll(x => IsParameter(x));
+            values.RemoveAll(x => IsParameter(x));
 
             bool IsParameter(ExpressionSyntax x)
             {
@@ -127,7 +127,7 @@ internal sealed class ReturnValueWalker : PooledWalker<ReturnValueWalker>
         }
         else
         {
-            _ = this.values.Add(target.Source);
+            _ = values.Add(target.Source);
         }
     }
 
@@ -135,13 +135,13 @@ internal sealed class ReturnValueWalker : PooledWalker<ReturnValueWalker>
     {
         if (target is { Declaration: { } })
         {
-            using var recursive = this.Recursive(target);
+            using var recursive = Recursive(target);
             foreach (var value in recursive.values)
             {
-                this.AddReturnValue(value);
+                AddReturnValue(value);
             }
 
-            this.values.RemoveAll(x => ShouldRemove(x));
+            values.RemoveAll(x => ShouldRemove(x));
 
             bool ShouldRemove(ExpressionSyntax x)
             {
@@ -150,7 +150,7 @@ internal sealed class ReturnValueWalker : PooledWalker<ReturnValueWalker>
         }
         else
         {
-            _ = this.values.Add(target.Source);
+            _ = values.Add(target.Source);
         }
     }
 
@@ -160,7 +160,7 @@ internal sealed class ReturnValueWalker : PooledWalker<ReturnValueWalker>
         {
             foreach (var e in Await(awaited))
             {
-                this.AddReturnValue(e);
+                AddReturnValue(e);
             }
         }
 
@@ -177,14 +177,14 @@ internal sealed class ReturnValueWalker : PooledWalker<ReturnValueWalker>
 
                     break;
                 case InvocationExpressionSyntax candidate
-                    when IDisposableAnalyzers.Await.TaskRun(candidate, this.recursion.SemanticModel, this.recursion.CancellationToken) is { } lambda:
+                    when IDisposableAnalyzers.Await.TaskRun(candidate, recursion.SemanticModel, recursion.CancellationToken) is { } lambda:
                     if (lambda is { ExpressionBody: { } expressionBody })
                     {
                         yield return expressionBody;
                     }
                     else
                     {
-                        using var recursive = this.Recursive(new Target<LambdaExpressionSyntax, ISymbol, SyntaxNode>(lambda, null!, lambda.Body));
+                        using var recursive = Recursive(new Target<LambdaExpressionSyntax, ISymbol, SyntaxNode>(lambda, null!, lambda.Body));
                         foreach (var inner in recursive.values)
                         {
                             yield return inner;
@@ -193,29 +193,29 @@ internal sealed class ReturnValueWalker : PooledWalker<ReturnValueWalker>
 
                     break;
                 case InvocationExpressionSyntax candidate
-                    when IDisposableAnalyzers.Await.TaskFromResult(candidate, this.recursion.SemanticModel, this.recursion.CancellationToken) is { } result:
+                    when IDisposableAnalyzers.Await.TaskFromResult(candidate, recursion.SemanticModel, recursion.CancellationToken) is { } result:
                     yield return result;
                     break;
                 case InvocationExpressionSyntax candidate
-                    when this.recursion.Method(candidate) is { Declaration: { } } target:
+                    when recursion.Method(candidate) is { Declaration: { } } target:
                     {
-                        using var recursive = this.Recursive(target);
+                        using var recursive = Recursive(target);
                         foreach (var value in recursive.values)
                         {
                             if (target.Symbol.IsAsync)
                             {
-                                this.AddReturnValue(value, target);
+                                AddReturnValue(value, target);
                             }
                             else
                             {
                                 foreach (var e in Await(value))
                                 {
-                                    this.AddReturnValue(e, target);
+                                    AddReturnValue(e, target);
                                 }
                             }
                         }
 
-                        this.values.RemoveAll(x => IsParameter(x));
+                        values.RemoveAll(x => IsParameter(x));
 
                         bool IsParameter(ExpressionSyntax x)
                         {
@@ -234,87 +234,87 @@ internal sealed class ReturnValueWalker : PooledWalker<ReturnValueWalker>
 
     private void AddReturnValue(ExpressionSyntax value)
     {
-        if (this.search.IsEither(ReturnValueSearch.Recursive, ReturnValueSearch.RecursiveInside))
+        if (search.IsEither(ReturnValueSearch.Recursive, ReturnValueSearch.RecursiveInside))
         {
             switch (value)
             {
                 case AwaitExpressionSyntax awaitExpression:
-                    this.HandleAwait(awaitExpression);
+                    HandleAwait(awaitExpression);
                     break;
                 case ConditionalExpressionSyntax ternary:
-                    this.AddReturnValue(ternary.WhenTrue);
-                    this.AddReturnValue(ternary.WhenFalse);
+                    AddReturnValue(ternary.WhenTrue);
+                    AddReturnValue(ternary.WhenFalse);
                     break;
                 case BinaryExpressionSyntax { OperatorToken.ValueText: "??" } coalesce:
-                    this.AddReturnValue(coalesce.Left);
-                    this.AddReturnValue(coalesce.Right);
+                    AddReturnValue(coalesce.Left);
+                    AddReturnValue(coalesce.Right);
                     break;
                 case BinaryExpressionSyntax { OperatorToken.ValueText: "as" } coalesce:
-                    this.AddReturnValue(coalesce.Left);
+                    AddReturnValue(coalesce.Left);
                     break;
                 case CastExpressionSyntax cast:
-                    this.AddReturnValue(cast.Expression);
+                    AddReturnValue(cast.Expression);
                     break;
                 case SwitchExpressionSyntax { Arms: { } arms }:
                     foreach (var arm in arms)
                     {
-                        this.AddReturnValue(arm.Expression);
+                        AddReturnValue(arm.Expression);
                     }
 
                     break;
                 case InvocationExpressionSyntax invocation:
-                    switch (this.recursion.Method(invocation))
+                    switch (recursion.Method(invocation))
                     {
                         case { Declaration: { } } target:
-                            this.HandleInvocation(target);
+                            HandleInvocation(target);
                             break;
                         case { }:
-                            _ = this.values.Add(invocation);
+                            _ = values.Add(invocation);
                             break;
                         case null
-                            when this.recursion.SemanticModel.GetSymbolSafe(invocation, this.recursion.CancellationToken) is { DeclaringSyntaxReferences.Length: 0 }:
-                            _ = this.values.Add(invocation);
+                            when recursion.SemanticModel.GetSymbolSafe(invocation, recursion.CancellationToken) is { DeclaringSyntaxReferences.Length: 0 }:
+                            _ = values.Add(invocation);
                             break;
                     }
 
                     break;
                 case { } expression
-                    when this.recursion.PropertyGet(expression) is { } propertyGet:
-                    this.HandlePropertyGet(propertyGet);
+                    when recursion.PropertyGet(expression) is { } propertyGet:
+                    HandlePropertyGet(propertyGet);
                     break;
                 case IdentifierNameSyntax identifierName
-                    when this.recursion.SemanticModel.TryGetSymbol(identifierName, this.recursion.CancellationToken, out var candidate) &&
+                    when recursion.SemanticModel.TryGetSymbol(identifierName, recursion.CancellationToken, out var candidate) &&
                          candidate.IsEither<ILocalSymbol, IParameterSymbol>():
-                    if (this.assignedValueWalkers.TryGetValue(identifierName, out _))
+                    if (assignedValueWalkers.TryGetValue(identifierName, out _))
                     {
-                        _ = this.values.Add(value);
+                        _ = values.Add(value);
                         return;
                     }
 
-                    var walker = AssignedValueWalker.Borrow(value, this.recursion.SemanticModel, this.recursion.CancellationToken);
-                    this.assignedValueWalkers.Add(identifierName, walker);
+                    var walker = AssignedValueWalker.Borrow(value, recursion.SemanticModel, recursion.CancellationToken);
+                    assignedValueWalkers.Add(identifierName, walker);
                     if (walker.Values.Count == 0)
                     {
-                        _ = this.values.Add(value);
+                        _ = values.Add(value);
                     }
                     else
                     {
                         foreach (var assignment in walker.Values)
                         {
-                            this.AddReturnValue(assignment);
+                            AddReturnValue(assignment);
                         }
                     }
 
                     break;
 
                 default:
-                    this.values.Add(value);
+                    values.Add(value);
                     break;
             }
         }
         else
         {
-            _ = this.values.Add(value);
+            _ = values.Add(value);
         }
     }
 
@@ -328,23 +328,23 @@ internal sealed class ReturnValueWalker : PooledWalker<ReturnValueWalker>
         if (value is IdentifierNameSyntax identifierName &&
             target.Symbol.TryFindParameter(identifierName.Identifier.ValueText, out var parameter))
         {
-            if (this.search != ReturnValueSearch.RecursiveInside &&
+            if (search != ReturnValueSearch.RecursiveInside &&
                 target.Source.TryFindArgument(parameter, out var argument))
             {
-                this.AddReturnValue(argument.Expression);
+                AddReturnValue(argument.Expression);
                 return;
             }
 
             if (parameter.HasExplicitDefaultValue &&
-                parameter.TrySingleDeclaration(this.recursion.CancellationToken, out var parameterDeclaration) &&
+                parameter.TrySingleDeclaration(recursion.CancellationToken, out var parameterDeclaration) &&
                 parameterDeclaration is { Default.Value: { } defaultValue })
             {
-                this.AddReturnValue(defaultValue);
+                AddReturnValue(defaultValue);
                 return;
             }
         }
 
-        this.AddReturnValue(value);
+        AddReturnValue(value);
     }
 
     private ReturnValueWalker Recursive<TSource, TSymbol, TDeclaration>(Target<TSource, TSymbol, TDeclaration> target)
@@ -358,8 +358,8 @@ internal sealed class ReturnValueWalker : PooledWalker<ReturnValueWalker>
         }
 
         var walker = Borrow(() => new ReturnValueWalker());
-        walker.search = this.search == ReturnValueSearch.RecursiveInside ? ReturnValueSearch.Recursive : this.search;
-        walker.recursion = this.recursion;
+        walker.search = search == ReturnValueSearch.RecursiveInside ? ReturnValueSearch.Recursive : search;
+        walker.recursion = recursion;
         switch (target.Declaration)
         {
             case LocalFunctionStatementSyntax { ExpressionBody: { } expressionBody }:
@@ -383,22 +383,22 @@ internal sealed class ReturnValueWalker : PooledWalker<ReturnValueWalker>
 
         internal void Add(IdentifierNameSyntax location, AssignedValueWalker walker)
         {
-            this.map.Add(location, walker);
+            map.Add(location, walker);
         }
 
         internal bool TryGetValue(IdentifierNameSyntax location, [NotNullWhen(true)] out AssignedValueWalker? walker)
         {
-            return this.map.TryGetValue(location, out walker);
+            return map.TryGetValue(location, out walker);
         }
 
         internal void Clear()
         {
-            foreach (var walker in this.map.Values)
+            foreach (var walker in map.Values)
             {
                 ((IDisposable)walker)?.Dispose();
             }
 
-            this.map.Clear();
+            map.Clear();
         }
     }
 }

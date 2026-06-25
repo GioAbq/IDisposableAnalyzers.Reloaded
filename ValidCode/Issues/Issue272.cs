@@ -46,7 +46,7 @@ public class Issue272 : IDisposable
     /// </summary>
     public void Dispose()
     {
-        this.Dispose(true);
+        Dispose(true);
         GC.SuppressFinalize(this);
     }
 
@@ -54,16 +54,16 @@ public class Issue272 : IDisposable
 
     private protected virtual void Dispose(bool disposing)
     {
-        if (!this.disposedValue && disposing)
+        if (!disposedValue && disposing)
         {
             // prevent any leaks from this.
-            this.PluginName = null;
-            this.CurrentVersion = null;
-            this.InstalledVersion = null;
-            this.DownloadUrl = null;
-            this.DownloadFiles.Clear();
-            this.DownloadFiles = null;
-            this.disposedValue = true;
+            PluginName = null;
+            CurrentVersion = null;
+            InstalledVersion = null;
+            DownloadUrl = null;
+            DownloadFiles.Clear();
+            DownloadFiles = null;
+            disposedValue = true;
         }
     }
 }

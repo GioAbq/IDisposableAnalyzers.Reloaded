@@ -10,19 +10,19 @@ public sealed class ReassigningField : IDisposable
     public void DisposeAndReassign()
     {
 #pragma warning disable CS8602 // Dereference of a possibly null reference.
-        this.stream.Dispose();
+        stream.Dispose();
 #pragma warning restore CS8602 // Dereference of a possibly null reference.
-        this.stream = File.OpenRead(string.Empty);
+        stream = File.OpenRead(string.Empty);
     }
 
     public void ConditionalDisposeAndReassign()
     {
-        this.stream?.Dispose();
-        this.stream = File.OpenRead(string.Empty);
+        stream?.Dispose();
+        stream = File.OpenRead(string.Empty);
     }
 
     public void Dispose()
     {
-        this.stream?.Dispose();
+        stream?.Dispose();
     }
 }

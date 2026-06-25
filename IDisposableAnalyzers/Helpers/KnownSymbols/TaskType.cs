@@ -13,10 +13,10 @@ internal class TaskType : QualifiedType
     internal TaskType()
         : base("System.Threading.Tasks.Task")
     {
-        this.FromResult = new QualifiedMethod(this, nameof(this.FromResult));
-        this.Run = new QualifiedMethod(this, nameof(this.Run));
-        this.RunOfT = new QualifiedMethod(this, $"{nameof(this.Run)}`1");
-        this.ConfigureAwait = new QualifiedMethod(this, nameof(this.ConfigureAwait));
-        this.CompletedTask = new QualifiedProperty(this, nameof(this.CompletedTask));
+        FromResult = new QualifiedMethod(this, nameof(FromResult));
+        Run = new QualifiedMethod(this, nameof(Run));
+        RunOfT = new QualifiedMethod(this, $"{nameof(Run)}`1");
+        ConfigureAwait = new QualifiedMethod(this, nameof(ConfigureAwait));
+        CompletedTask = new QualifiedProperty(this, nameof(CompletedTask));
     }
 }

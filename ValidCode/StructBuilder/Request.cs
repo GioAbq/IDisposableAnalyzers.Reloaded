@@ -19,7 +19,7 @@ public struct Request : IDisposable
     {
     }
 
-    public void Dispose() => ArrayPool<byte>.Shared.Return(this.bytes);
+    public void Dispose() => ArrayPool<byte>.Shared.Return(bytes);
 
     internal static int GetNextValidId() => Interlocked.Increment(ref id);
 
@@ -31,34 +31,34 @@ public struct Request : IDisposable
         {
             foreach (var c in value)
             {
-                this.bytes[this.position] = (byte)c;
-                this.position++;
+                bytes[position] = (byte)c;
+                position++;
             }
         }
 
-        this.bytes[this.position] = 0;
-        this.position++;
+        bytes[position] = 0;
+        position++;
         return this;
     }
 
     internal Request Append(int value, string? name = null)
     {
-        if (Utf8Formatter.TryFormat(value, this.bytes.AsSpan(this.position), out var bytesWritten))
+        if (Utf8Formatter.TryFormat(value, bytes.AsSpan(position), out var bytesWritten))
         {
-            this.position += bytesWritten;
-            this.bytes[this.position] = 0;
-            this.position++;
+            position += bytesWritten;
+            bytes[position] = 0;
+            position++;
             return this;
         }
 
         throw new InvalidOperationException($"error writing {name}");
     }
 
-    internal Request Append(bool value, string? name = null) => this.Append(value ? 1 : 0, name);
+    internal Request Append(bool value, string? name = null) => Append(value ? 1 : 0, name);
 
     internal ReadOnlyMemory<byte> LengthPrefixed()
     {
-        BinaryPrimitives.WriteInt32BigEndian(this.bytes.AsSpan(0), this.position - 4);
-        return new(this.bytes, 0, this.position);
+        BinaryPrimitives.WriteInt32BigEndian(bytes.AsSpan(0), position - 4);
+        return new(bytes, 0, position);
     }
 }

@@ -9,6 +9,6 @@ internal class SingleAssignmentDisposableType : QualifiedType
     internal SingleAssignmentDisposableType()
         : base("System.Reactive.Disposables.SingleAssignmentDisposable")
     {
-        this.Disposable = new QualifiedProperty(this, nameof(this.Disposable));
+        Disposable = new QualifiedProperty(this, nameof(Disposable));
     }
 }

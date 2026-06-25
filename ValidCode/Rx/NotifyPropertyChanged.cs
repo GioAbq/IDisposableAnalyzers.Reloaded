@@ -11,7 +11,7 @@ public class NotifyPropertyChanged : INotifyPropertyChanged
 
     public int Value
     {
-        get => this.value;
+        get => value;
         set
         {
             if (value == this.value)
@@ -20,12 +20,12 @@ public class NotifyPropertyChanged : INotifyPropertyChanged
             }
 
             this.value = value;
-            this.OnPropertyChanged();
+            OnPropertyChanged();
         }
     }
 
     protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
     {
-        this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }

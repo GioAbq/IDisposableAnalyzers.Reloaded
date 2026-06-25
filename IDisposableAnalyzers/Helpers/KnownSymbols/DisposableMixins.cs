@@ -9,6 +9,6 @@ internal class DisposableMixins : QualifiedType
     internal DisposableMixins()
         : base("System.Reactive.Disposables.DisposableMixins")
     {
-        this.DisposeWith = new QualifiedMethod(this, nameof(this.DisposeWith));
+        DisposeWith = new QualifiedMethod(this, nameof(DisposeWith));
     }
 }

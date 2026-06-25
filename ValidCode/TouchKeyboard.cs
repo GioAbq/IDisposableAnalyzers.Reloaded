@@ -78,8 +78,8 @@ public static class TouchKeyboard
     {
         private TouchProcessInfo(string path)
         {
-            this.ProcessStartInfo = new ProcessStartInfo(path);
-            this.ProcessName = Path.GetFileNameWithoutExtension(path);
+            ProcessStartInfo = new ProcessStartInfo(path);
+            ProcessName = Path.GetFileNameWithoutExtension(path);
         }
 
         /// <summary>

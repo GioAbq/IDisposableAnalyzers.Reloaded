@@ -10,7 +10,7 @@ internal class RxDisposableType : QualifiedType
     internal RxDisposableType()
         : base("System.Reactive.Disposables.Disposable")
     {
-        this.Create = new QualifiedMethod(this, nameof(this.Create));
-        this.Empty = new QualifiedProperty(this, nameof(this.Empty));
+        Create = new QualifiedMethod(this, nameof(Create));
+        Empty = new QualifiedProperty(this, nameof(Empty));
     }
 }

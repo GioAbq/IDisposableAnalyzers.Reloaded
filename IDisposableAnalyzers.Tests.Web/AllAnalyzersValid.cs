@@ -61,12 +61,12 @@ public sealed class AllAnalyzersValid : IClassFixture<AllAnalyzersValid.Cache>
         {
             // The cache will be enabled when running in VS.
             // It speeds up the tests and makes them more realistic.
-            this.transaction = SyntaxTreeCache<SemanticModel>.Begin(null);
+            transaction = SyntaxTreeCache<SemanticModel>.Begin(null);
         }
 
         public void Dispose()
         {
-            this.transaction.Dispose();
+            transaction.Dispose();
         }
     }
 }

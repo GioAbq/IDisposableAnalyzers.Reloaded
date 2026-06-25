@@ -9,6 +9,6 @@ internal class WinformsControlType : QualifiedType
     internal WinformsControlType()
         : base("System.Windows.Forms.Control")
     {
-        this.Show = new QualifiedMethod(this, nameof(this.Show));
+        Show = new QualifiedMethod(this, nameof(Show));
     }
 }

@@ -13,7 +13,7 @@ internal readonly struct DisposeCall
 
     internal DisposeCall(InvocationExpressionSyntax invocation)
     {
-        this.Invocation = invocation;
+        Invocation = invocation;
     }
 
     internal static DisposeCall? MatchAny(InvocationExpressionSyntax candidate, SemanticModel semanticModel, CancellationToken cancellationToken)
@@ -40,7 +40,7 @@ internal readonly struct DisposeCall
 
     internal IdentifierNameSyntax? FindDisposed(SemanticModel semanticModel, CancellationToken cancellationToken)
     {
-        return this.Invocation switch
+        return Invocation switch
         {
             { Expression: MemberAccessExpressionSyntax { Expression: { } expression } }
                 when TryGetName(expression, out var candidate)
@@ -122,7 +122,7 @@ internal readonly struct DisposeCall
 
     internal bool IsDisposing(ISymbol symbol, SemanticModel semanticModel, CancellationToken cancellationToken)
     {
-        if (this.FindDisposed(semanticModel, cancellationToken) is { } disposed &&
+        if (FindDisposed(semanticModel, cancellationToken) is { } disposed &&
             semanticModel.TryGetSymbol(disposed, cancellationToken, out var disposedSymbol))
         {
             if (disposedSymbol.IsEquivalentTo(symbol))

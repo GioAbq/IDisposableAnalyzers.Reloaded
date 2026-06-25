@@ -8,6 +8,6 @@ public sealed class ExplictImplementaion : IDisposable
 
     void IDisposable.Dispose()
     {
-        this.disposable.Dispose();
+        disposable.Dispose();
     }
 }

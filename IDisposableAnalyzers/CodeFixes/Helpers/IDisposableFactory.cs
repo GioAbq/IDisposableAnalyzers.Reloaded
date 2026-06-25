@@ -309,8 +309,8 @@ internal static class IDisposableFactory
 
         private MemberAccessContext(ExpressionSyntax? notNull, ExpressionSyntax? maybeNull)
         {
-            this.NotNull = notNull;
-            this.MaybeNull = maybeNull;
+            NotNull = notNull;
+            MaybeNull = maybeNull;
         }
 
         internal static MemberAccessContext Create(FieldOrProperty disposable, MethodDeclarationSyntax method, SemanticModel semanticModel, CancellationToken cancellationToken)

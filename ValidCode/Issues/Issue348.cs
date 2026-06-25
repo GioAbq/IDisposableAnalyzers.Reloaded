@@ -14,36 +14,36 @@ public sealed class Issue348 : IDisposable
 
     public void M()
     {
-        foreach (var disposable in this.Disposables1)
+        foreach (var disposable in Disposables1)
         {
             disposable.Dispose();
         }
 
-        this.Disposables1.Clear();
+        Disposables1.Clear();
 
-        if (this.Disposables2.Count > 0)
+        if (Disposables2.Count > 0)
         {
-            foreach (var disposable in this.Disposables2)
+            foreach (var disposable in Disposables2)
             {
-                this.Disposables1.AddRange(new []{disposable}.Select(x => new Wrapper(disposable)));
+                Disposables1.AddRange(new []{disposable}.Select(x => new Wrapper(disposable)));
             }
         }
     }
 
     public void Dispose()
     {
-        if (this.disposed)
+        if (disposed)
         {
             return;
         }
 
-        this.disposed = true;
-        foreach (var disposable in this.Disposables1)
+        disposed = true;
+        foreach (var disposable in Disposables1)
         {
             disposable.Dispose();
         }
 
-        this.Disposables1.Clear();
+        Disposables1.Clear();
     }
 
     private sealed class Wrapper : IDisposable

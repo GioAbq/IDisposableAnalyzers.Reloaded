@@ -11,17 +11,17 @@ public sealed class PairOfFileStreams : IDisposable
     {
         var stream1 = File.OpenRead(file1);
         var stream2 = File.OpenRead(file2);
-        this.pair = Pair.Create(stream1, stream2);
+        pair = Pair.Create(stream1, stream2);
     }
 
     public PairOfFileStreams(string file)
     {
-        this.pair = Pair.Create(File.OpenRead(file), File.OpenRead(file));
+        pair = Pair.Create(File.OpenRead(file), File.OpenRead(file));
     }
 
     public PairOfFileStreams(int i)
     {
-        this.pair = new Pair<FileStream>(File.OpenRead(i.ToString()), File.OpenRead(i.ToString()));
+        pair = new Pair<FileStream>(File.OpenRead(i.ToString()), File.OpenRead(i.ToString()));
     }
 
     public static void LocalPairOfFileStreams(string file)
@@ -33,8 +33,8 @@ public sealed class PairOfFileStreams : IDisposable
 
     public void Dispose()
     {
-        this.pair.Item1.Dispose();
-        this.pair.Item2.Dispose();
+        pair.Item1.Dispose();
+        pair.Item2.Dispose();
     }
 
     public static class Pair
@@ -50,8 +50,8 @@ public sealed class PairOfFileStreams : IDisposable
     {
         public Pair(T item1, T item2)
         {
-            this.Item1 = item1;
-            this.Item2 = item2;
+            Item1 = item1;
+            Item2 = item2;
         }
 
         public T Item1 { get; }

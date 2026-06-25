@@ -10,12 +10,12 @@ internal sealed class ListOfObject : IDisposable
 
     public ListOfObject()
     {
-        this.disposables.Add(new Disposable());
+        disposables.Add(new Disposable());
     }
 
     public void Dispose()
     {
-        foreach (var disposable in this.disposables)
+        foreach (var disposable in disposables)
         {
             (disposable as IDisposable)?.Dispose();
         }

@@ -9,6 +9,6 @@ internal class TupleType : QualifiedType
     internal TupleType()
         : base("System.Tuple")
     {
-        this.Create = new QualifiedMethod(this, nameof(this.Create));
+        Create = new QualifiedMethod(this, nameof(Create));
     }
 }

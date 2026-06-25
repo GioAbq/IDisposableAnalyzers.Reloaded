@@ -28,12 +28,12 @@ public class Issue258 : IDisposable
 
     ~Issue258()
     {
-        this.Dispose(false);
+        Dispose(false);
     }
 
     public void Dispose()
     {
-        this.Dispose(true);
+        Dispose(true);
         GC.SuppressFinalize(this);
     }
 }

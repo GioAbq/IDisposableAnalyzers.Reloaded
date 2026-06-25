@@ -22,17 +22,17 @@ public sealed class Misc : IDisposable
 
     public Misc(IDisposable disposable)
     {
-        this.subscription.Disposable = File.OpenRead(string.Empty);
+        subscription.Disposable = File.OpenRead(string.Empty);
         this.disposable = Bar(disposable);
-        using (var temp = this.CreateDisposableProperty)
+        using (var temp = CreateDisposableProperty)
         {
         }
 
-        using (var temp = this.CreateDisposable())
+        using (var temp = CreateDisposable())
         {
         }
 
-        this.lazyDisposable = new Lazy<IDisposable>(() =>
+        lazyDisposable = new Lazy<IDisposable>(() =>
         {
             var temp = new Disposable();
             return temp;
@@ -41,13 +41,13 @@ public sealed class Misc : IDisposable
 
     public event PropertyChangedEventHandler? PropertyChanged
     {
-        add { this.PropertyChangedCore += value; }
-        remove { this.PropertyChangedCore -= value; }
+        add { PropertyChangedCore += value; }
+        remove { PropertyChangedCore -= value; }
     }
 
     private event PropertyChangedEventHandler? PropertyChangedCore;
 
-    public IDisposable? Disposable => this.subscription.Disposable;
+    public IDisposable? Disposable => subscription.Disposable;
 
 #pragma warning disable IDISP012 // Property should not return created disposable
     public IDisposable CreateDisposableProperty => new Disposable();
@@ -57,18 +57,18 @@ public sealed class Misc : IDisposable
     {
         get
         {
-            return this.isDirty;
+            return isDirty;
         }
 
         private set
         {
-            if (value == this.isDirty)
+            if (value == isDirty)
             {
                 return;
             }
 
-            this.isDirty = value;
-            this.PropertyChangedCore?.Invoke(this, IsDirtyPropertyChangedEventArgs);
+            isDirty = value;
+            PropertyChangedCore?.Invoke(this, IsDirtyPropertyChangedEventArgs);
         }
     }
 
@@ -100,11 +100,11 @@ public sealed class Misc : IDisposable
 
     public void Dispose()
     {
-        this.subscription.Dispose();
-        this.compositeDisposable.Dispose();
-        if (this.lazyDisposable.IsValueCreated)
+        subscription.Dispose();
+        compositeDisposable.Dispose();
+        if (lazyDisposable.IsValueCreated)
         {
-            this.lazyDisposable.Value.Dispose();
+            lazyDisposable.Value.Dispose();
         }
     }
 

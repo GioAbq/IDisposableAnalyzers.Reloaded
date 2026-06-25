@@ -11,14 +11,14 @@ public sealed class UsingGenericSerialDisposable : IDisposable
 
     public void Update(IObservable<object> observable)
     {
-        this.serial1.Disposable = observable.Subscribe(x => this.serial2.Disposable = this.Create());
+        serial1.Disposable = observable.Subscribe(x => serial2.Disposable = Create());
     }
 
     private IDisposable Create() => new Disposable();
 
     public void Dispose()
     {
-        this.serial1?.Dispose();
-        this.serial2?.Dispose();
+        serial1?.Dispose();
+        serial2?.Dispose();
     }
 }

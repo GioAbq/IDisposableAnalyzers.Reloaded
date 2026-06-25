@@ -26,7 +26,7 @@ public class CodeGen
         var expectedName = analyzer.GetType().Name + "Benchmarks";
         var fileName = Path.Combine(Code.BenchmarksDirectory, expectedName + ".cs");
         var code = new StringBuilder().AppendLine("// ReSharper disable RedundantNameQualifier")
-                                      .AppendLine($"namespace {this.GetType().Namespace}")
+                                      .AppendLine($"namespace {GetType().Namespace}")
                                       .AppendLine("{")
                                       .AppendLine("    [BenchmarkDotNet.Attributes.MemoryDiagnoser]")
                                       .AppendLine($"    public class {expectedName}")
@@ -55,7 +55,7 @@ public class CodeGen
         var fileName = Path.Combine(Code.BenchmarksDirectory, "AllBenchmarks.cs");
         var builder = new StringBuilder();
         _ = builder.AppendLine("// ReSharper disable RedundantNameQualifier")
-                   .AppendLine($"namespace {this.GetType().Namespace}")
+                   .AppendLine($"namespace {GetType().Namespace}")
                    .AppendLine("{")
                    .AppendLine("    [BenchmarkDotNet.Attributes.MemoryDiagnoser]")
                    .AppendLine("    public class AllBenchmarks")

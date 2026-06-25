@@ -11,23 +11,23 @@ internal class SmallSet<T> : IReadOnlyList<T>
 {
     private readonly List<T> inner = new();
 
-    public int Count => this.inner.Count;
+    public int Count => inner.Count;
 
-    public T this[int index] => this.inner[index];
+    public T this[int index] => inner[index];
 
-    public IEnumerator<T> GetEnumerator() => this.inner.GetEnumerator();
+    public IEnumerator<T> GetEnumerator() => inner.GetEnumerator();
 
-    IEnumerator IEnumerable.GetEnumerator() => ((IEnumerable)this.inner).GetEnumerator();
+    IEnumerator IEnumerable.GetEnumerator() => ((IEnumerable)inner).GetEnumerator();
 
-    internal void RemoveAll(Predicate<T> match) => this.inner.RemoveAll(match);
+    internal void RemoveAll(Predicate<T> match) => inner.RemoveAll(match);
 
-    internal void Clear() => this.inner.Clear();
+    internal void Clear() => inner.Clear();
 
     internal bool Add(T item)
     {
-        if (!this.inner.Contains(item))
+        if (!inner.Contains(item))
         {
-            this.inner.Add(item);
+            inner.Add(item);
             return true;
         }
 

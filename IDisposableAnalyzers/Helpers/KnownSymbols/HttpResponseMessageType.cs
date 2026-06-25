@@ -9,6 +9,6 @@ internal class HttpResponseMessageType : QualifiedType
     internal HttpResponseMessageType()
         : base("System.Net.Http.HttpResponseMessage")
     {
-        this.EnsureSuccessStatusCode = new QualifiedMethod(this, nameof(this.EnsureSuccessStatusCode));
+        EnsureSuccessStatusCode = new QualifiedMethod(this, nameof(EnsureSuccessStatusCode));
     }
 }

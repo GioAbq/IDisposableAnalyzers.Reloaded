@@ -12,7 +12,7 @@ public readonly struct Maybe<T> : IEquatable<Maybe<T>>
 
     private Maybe(bool hasValue, T value)
     {
-        this.HasValue = hasValue;
+        HasValue = hasValue;
         this.value = value;
     }
 
@@ -29,12 +29,12 @@ public readonly struct Maybe<T> : IEquatable<Maybe<T>>
     {
         get
         {
-            if (!this.HasValue)
+            if (!HasValue)
             {
                 throw new InvalidOperationException("Check HasValue before calling. This instance has no value.");
             }
 
-            return this.value;
+            return value;
         }
     }
 
@@ -64,44 +64,44 @@ public readonly struct Maybe<T> : IEquatable<Maybe<T>>
     /// <inheritdoc />
     public bool Equals(Maybe<T> other)
     {
-        if (this.HasValue != other.HasValue)
+        if (HasValue != other.HasValue)
         {
             return false;
         }
 
-        return !this.HasValue || EqualityComparer<T>.Default.Equals(this.value, other.value);
+        return !HasValue || EqualityComparer<T>.Default.Equals(value, other.value);
     }
 
     /// <inheritdoc />
     public override bool Equals(object? obj)
     {
         return obj is Maybe<T> maybe &&
-               this.Equals(maybe);
+               Equals(maybe);
     }
 
     /// <inheritdoc />
     public override int GetHashCode()
     {
-        return this.HasValue
-            ? EqualityComparer<T>.Default.GetHashCode(this.value!)
+        return HasValue
+            ? EqualityComparer<T>.Default.GetHashCode(value!)
             : 0;
     }
 
     /// <summary>
     /// Get the value if HasValue is true and default(T) if not.
     /// </summary>
-    public T GetValueOrDefault() => this.HasValue ? this.value : default!;
+    public T GetValueOrDefault() => HasValue ? value : default!;
 
     /// <summary>
     /// Get the value if HasValue is true and <paramref name="defaultValue"/> if not.
     /// </summary>
-    public T GetValueOrDefault(T defaultValue) => this.HasValue ? this.value : defaultValue;
+    public T GetValueOrDefault(T defaultValue) => HasValue ? value : defaultValue;
 
     /// <inheritdoc/>
     public override string ToString()
     {
-        return this.HasValue
-            ? $"Some {this.Value?.ToString() ?? "null"}"
+        return HasValue
+            ? $"Some {Value?.ToString() ?? "null"}"
             : "None";
     }
 }

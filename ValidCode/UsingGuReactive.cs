@@ -16,12 +16,12 @@ public sealed class UsingGuReactive : IDisposable
 
     public UsingGuReactive(IObservable<int> observable)
     {
-        this.disposable = observable.Subscribe(x => this.serialDisposable.Disposable = new MemoryStream());
+        disposable = observable.Subscribe(x => serialDisposable.Disposable = new MemoryStream());
     }
 
     public UsingGuReactive(IObservable<IEnumerable<int>> source, Func<int, bool> filter)
     {
-        this.view = source.AsReadOnlyView()
+        view = source.AsReadOnlyView()
                           .AsReadOnlyFilteredView(filter, leaveOpen: false);
     }
 
@@ -87,8 +87,8 @@ public sealed class UsingGuReactive : IDisposable
 
     public void Dispose()
     {
-        this.disposable?.Dispose();
-        this.view?.Dispose();
-        this.serialDisposable.Dispose();
+        disposable?.Dispose();
+        view?.Dispose();
+        serialDisposable.Dispose();
     }
 }

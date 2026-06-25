@@ -11,22 +11,22 @@ internal sealed class ListOfDisposable : IDisposable
 
     public ListOfDisposable()
     {
-        this._streams.Add(File.OpenRead(string.Empty));
+        _streams.Add(File.OpenRead(string.Empty));
     }
 
     public void Meh()
     {
-        this._streams[0]?.Dispose();
-        this._streams[0] = File.OpenRead(string.Empty);
+        _streams[0]?.Dispose();
+        _streams[0] = File.OpenRead(string.Empty);
     }
 
     public void Dispose()
     {
-        foreach (var stream in this._streams)
+        foreach (var stream in _streams)
         {
             stream?.Dispose();
         }
 
-        this._streams.Clear();
+        _streams.Clear();
     }
 }

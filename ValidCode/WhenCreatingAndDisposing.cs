@@ -14,9 +14,9 @@ public class WhenCreatingAndDisposing
     {
         File.OpenRead(string.Empty).Dispose();
         File.OpenRead(string.Empty)?.Dispose();
-        this.Stream.Dispose();
-        this.Stream?.Dispose();
-        this.GetStream().Dispose();
-        this.GetStream()?.Dispose();
+        Stream.Dispose();
+        Stream?.Dispose();
+        GetStream().Dispose();
+        GetStream()?.Dispose();
     }
 }

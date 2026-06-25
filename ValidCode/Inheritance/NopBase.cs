@@ -6,7 +6,7 @@ public class NopBase : IDisposable
 {
     public void Dispose()
     {
-        this.Dispose(true);
+        Dispose(true);
         GC.SuppressFinalize(this);
     }
 

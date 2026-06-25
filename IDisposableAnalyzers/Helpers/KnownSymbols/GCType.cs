@@ -9,6 +9,6 @@ internal class GCType : QualifiedType
     internal GCType()
         : base("System.GC")
     {
-        this.SuppressFinalize = new QualifiedMethod(this, nameof(this.SuppressFinalize));
+        SuppressFinalize = new QualifiedMethod(this, nameof(SuppressFinalize));
     }
 }

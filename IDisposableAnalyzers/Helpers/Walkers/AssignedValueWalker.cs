@@ -29,18 +29,18 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
 
     private AssignedValueWalker()
     {
-        this.publicMemberWalker = new PublicMemberWalker(this);
-        this.ctorArgWalker = new CtorArgWalker(this);
+        publicMemberWalker = new PublicMemberWalker(this);
+        ctorArgWalker = new CtorArgWalker(this);
     }
 
     internal ISymbol CurrentSymbol { get; private set; } = null!;
 
-    internal IReadOnlyList<ExpressionSyntax> Values => this.values;
+    internal IReadOnlyList<ExpressionSyntax> Values => values;
 
     public override void Visit(SyntaxNode? node)
     {
         if (node is { } &&
-            this.context.ShouldVisit(node))
+            context.ShouldVisit(node))
         {
             base.Visit(node);
         }
@@ -55,7 +55,7 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
     {
         if (node is { Initializer.Value: { } value })
         {
-            this.HandleAssignedValue(node, value);
+            HandleAssignedValue(node, value);
         }
 
         base.VisitVariableDeclarator(node);
@@ -64,16 +64,16 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
     public override void VisitConstructorDeclaration(ConstructorDeclarationSyntax node)
     {
         if (node.Initializer is null &&
-            this.semanticModel.TryGetSymbol(node, this.cancellationToken, out var ctor) &&
+            semanticModel.TryGetSymbol(node, cancellationToken, out var ctor) &&
             ctor.ContainingType is { BaseType: { } baseType } &&
             Constructor.TryFindDefault(baseType, Search.Recursive, out var baseCtor))
         {
-            this.HandleInvoke(baseCtor, null);
+            HandleInvoke(baseCtor, null);
         }
         else if (node.Initializer is { } initializer &&
-                 this.semanticModel.TryGetSymbol(initializer, this.cancellationToken, out var chained))
+                 semanticModel.TryGetSymbol(initializer, cancellationToken, out var chained))
         {
-            this.HandleInvoke(chained, node.Initializer.ArgumentList);
+            HandleInvoke(chained, node.Initializer.ArgumentList);
         }
 
         base.VisitConstructorDeclaration(node);
@@ -81,7 +81,7 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
 
     public override void VisitAssignmentExpression(AssignmentExpressionSyntax node)
     {
-        this.HandleAssignedValue(node.Left, node.Right);
+        HandleAssignedValue(node.Left, node.Right);
         base.VisitAssignmentExpression(node);
     }
 
@@ -92,7 +92,7 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
             case SyntaxKind.LogicalNotExpression:
                 break;
             default:
-                this.HandleAssignedValue(node.Operand, node);
+                HandleAssignedValue(node.Operand, node);
                 break;
         }
 
@@ -101,55 +101,55 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
 
     public override void VisitPostfixUnaryExpression(PostfixUnaryExpressionSyntax node)
     {
-        this.HandleAssignedValue(node.Operand, node);
+        HandleAssignedValue(node.Operand, node);
         base.VisitPostfixUnaryExpression(node);
     }
 
     public override void VisitInvocationExpression(InvocationExpressionSyntax node)
     {
-        if (this.semanticModel.TryGetSymbol(node, this.cancellationToken, out var method))
+        if (semanticModel.TryGetSymbol(node, cancellationToken, out var method))
         {
             base.VisitInvocationExpression(node);
-            if (this.context.Node is ElementAccessExpressionSyntax &&
+            if (context.Node is ElementAccessExpressionSyntax &&
                 method.Name == "Add" &&
                 MemberPath.TrySingle(node, out var memberIdentifier) &&
                 memberIdentifier.Parent is IdentifierNameSyntax member &&
-                this.semanticModel.TryGetSymbol(member, this.cancellationToken, out var memberSymbol) &&
-                SymbolComparer.Equal(memberSymbol, this.CurrentSymbol))
+                semanticModel.TryGetSymbol(member, cancellationToken, out var memberSymbol) &&
+                SymbolComparer.Equal(memberSymbol, CurrentSymbol))
             {
                 if (method.Parameters.TrySingle(out var parameter) &&
                     node.TryFindArgument(parameter, out var argument))
                 {
-                    this.values.Add(argument.Expression);
+                    values.Add(argument.Expression);
                 }
                 else if (method.Parameters.Length == 2 &&
-                         method.ContainingType.IsAssignableTo(KnownSymbols.IDictionary, this.semanticModel.Compilation) &&
+                         method.ContainingType.IsAssignableTo(KnownSymbols.IDictionary, semanticModel.Compilation) &&
                          method.TryFindParameter("value", out parameter) &&
                          node.TryFindArgument(parameter, out argument))
                 {
-                    this.values.Add(argument.Expression);
+                    values.Add(argument.Expression);
                 }
             }
 
-            this.HandleInvoke(method, node.ArgumentList);
+            HandleInvoke(method, node.ArgumentList);
         }
     }
 
     public override void VisitElementAccessExpression(ElementAccessExpressionSyntax node)
     {
         if (node.Parent is AssignmentExpressionSyntax assignment &&
-            this.context.Node is ElementAccessExpressionSyntax &&
-            this.semanticModel.TryGetSymbol(node.Expression, this.cancellationToken, out var symbol) &&
-            SymbolComparer.Equal(symbol, this.CurrentSymbol))
+            context.Node is ElementAccessExpressionSyntax &&
+            semanticModel.TryGetSymbol(node.Expression, cancellationToken, out var symbol) &&
+            SymbolComparer.Equal(symbol, CurrentSymbol))
         {
-            this.values.Add(assignment.Right);
+            values.Add(assignment.Right);
             base.VisitElementAccessExpression(node);
         }
     }
 
     public override void VisitIsPatternExpression(IsPatternExpressionSyntax node)
     {
-        this.HandleAssignedValue(node.Pattern, node.Expression);
+        HandleAssignedValue(node.Pattern, node.Expression);
         base.VisitIsPatternExpression(node);
     }
 
@@ -157,7 +157,7 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
     {
         if (node.Parent is SwitchSectionSyntax { Parent: SwitchStatementSyntax switchStatement })
         {
-            this.HandleAssignedValue(node.Pattern, switchStatement.Expression);
+            HandleAssignedValue(node.Pattern, switchStatement.Expression);
         }
 
         base.VisitCasePatternSwitchLabel(node);
@@ -231,23 +231,23 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
     internal void HandleInvoke(IMethodSymbol method, ArgumentListSyntax? argumentList)
     {
         if (method.Parameters.TryFirst(x => x.RefKind != RefKind.None, out _) ||
-            this.CurrentSymbol.ContainingType?.IsAssignableTo(method.ContainingType, this.semanticModel.Compilation) == true)
+            CurrentSymbol.ContainingType?.IsAssignableTo(method.ContainingType, semanticModel.Compilation) == true)
         {
             if (TryGetWalker(out var walker))
             {
                 foreach (var value in walker!.values)
                 {
-                    this.values.Add(GetArgumentValue(value));
+                    values.Add(GetArgumentValue(value));
                 }
 
                 foreach (var outValue in walker.outValues)
                 {
-                    this.values.Add(GetArgumentValue(outValue));
+                    values.Add(GetArgumentValue(outValue));
                 }
             }
             else if (argumentList != null)
             {
-                foreach (var outParameter in this.outParameters)
+                foreach (var outParameter in outParameters)
                 {
                     foreach (var argument in argumentList.Arguments)
                     {
@@ -255,20 +255,20 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
                             argument.Expression is IdentifierNameSyntax identifierName &&
                             identifierName.Identifier.Text == outParameter.Name)
                         {
-                            this.outValues.Add(GetArgumentValue(argument.Expression));
+                            outValues.Add(GetArgumentValue(argument.Expression));
                         }
                     }
                 }
 
-                if (this.CurrentSymbol.IsEitherKind(SymbolKind.Local, SymbolKind.Parameter))
+                if (CurrentSymbol.IsEitherKind(SymbolKind.Local, SymbolKind.Parameter))
                 {
                     foreach (var argument in argumentList.Arguments)
                     {
                         if (argument.Expression is IdentifierNameSyntax identifierName &&
-                            identifierName.Identifier.Text == this.CurrentSymbol.Name &&
+                            identifierName.Identifier.Text == CurrentSymbol.Name &&
                             argument.RefOrOutKeyword.IsEither(SyntaxKind.RefKeyword, SyntaxKind.OutKeyword))
                         {
-                            this.values.Add(GetArgumentValue(argument.Expression));
+                            values.Add(GetArgumentValue(argument.Expression));
                         }
                     }
                 }
@@ -280,22 +280,22 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
             result = null;
             if (TryGetKey(out var key))
             {
-                if (this.memberWalkers.TryGetValue(key!, out result))
+                if (memberWalkers.TryGetValue(key!, out result))
                 {
                     return false;
                 }
 
-                if (method.TrySingleDeclaration(this.cancellationToken, out BaseMethodDeclarationSyntax? declaration))
+                if (method.TrySingleDeclaration(cancellationToken, out BaseMethodDeclarationSyntax? declaration))
                 {
                     result = Borrow(() => new AssignedValueWalker());
-                    this.memberWalkers.Add(key!, result);
-                    result.CurrentSymbol = this.CurrentSymbol;
-                    result.semanticModel = this.semanticModel;
-                    result.cancellationToken = this.cancellationToken;
-                    result.context = this.context.Node.TryFirstAncestor<ConstructorDeclarationSyntax>(out _)
-                        ? this.context
+                    memberWalkers.Add(key!, result);
+                    result.CurrentSymbol = CurrentSymbol;
+                    result.semanticModel = semanticModel;
+                    result.cancellationToken = cancellationToken;
+                    result.context = context.Node.TryFirstAncestor<ConstructorDeclarationSyntax>(out _)
+                        ? context
                         : new Context(declaration, null);
-                    result.memberWalkers.Parent = this.memberWalkers;
+                    result.memberWalkers.Parent = memberWalkers;
                     if (argumentList != null)
                     {
                         foreach (var argument in argumentList.Arguments)
@@ -322,16 +322,16 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
             bool TryGetMatchingParameter(ArgumentSyntax argument, out IParameterSymbol? parameter)
             {
                 parameter = null;
-                if (this.semanticModel.TryGetSymbol(argument.Expression, this.cancellationToken, out var candidate))
+                if (semanticModel.TryGetSymbol(argument.Expression, cancellationToken, out var candidate))
                 {
-                    if (SymbolComparer.Equal(candidate, this.CurrentSymbol))
+                    if (SymbolComparer.Equal(candidate, CurrentSymbol))
                     {
                         return method.TryFindParameter(argument, out parameter);
                     }
 
                     if (candidate is IParameterSymbol p &&
-                        (this.refParameters.Contains(p) ||
-                         this.outParameters.Contains(p)))
+                        (refParameters.Contains(p) ||
+                         outParameters.Contains(p)))
                     {
                         return method.TryFindParameter(argument, out parameter);
                     }
@@ -348,7 +348,7 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
                     return true;
                 }
 
-                return method.TrySingleDeclaration(this.cancellationToken, out node);
+                return method.TrySingleDeclaration(cancellationToken, out node);
             }
         }
 
@@ -365,7 +365,7 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
                 }
 
                 if (parameter.HasExplicitDefaultValue &&
-                    parameter.TrySingleDeclaration(this.cancellationToken, out var parameterDeclaration) &&
+                    parameter.TrySingleDeclaration(cancellationToken, out var parameterDeclaration) &&
                     parameterDeclaration is { Default.Value: { } defaultValue })
                 {
                     return defaultValue;
@@ -378,20 +378,20 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
 
     internal void RemoveAll(Predicate<ExpressionSyntax> match)
     {
-        this.values.RemoveAll(match);
+        values.RemoveAll(match);
     }
 
     protected override void Clear()
     {
-        this.values.Clear();
-        this.outValues.Clear();
-        this.refParameters.Clear();
-        this.outParameters.Clear();
-        this.CurrentSymbol = null!;
-        this.context = default;
-        this.semanticModel = null!;
-        this.cancellationToken = CancellationToken.None;
-        this.memberWalkers.Clear();
+        values.Clear();
+        outValues.Clear();
+        refParameters.Clear();
+        outParameters.Clear();
+        CurrentSymbol = null!;
+        context = default;
+        semanticModel = null!;
+        cancellationToken = CancellationToken.None;
+        memberWalkers.Clear();
     }
 
     private static AssignedValueWalker BorrowCore(ISymbol symbol, SyntaxNode context, SemanticModel semanticModel, CancellationToken cancellationToken)
@@ -408,63 +408,63 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
 
     private void Run()
     {
-        System.Diagnostics.Debug.Assert(this.CurrentSymbol is { }, "this.CurrentSymbol is { }");
-        if (this.CurrentSymbol is ILocalSymbol local &&
-            local.TrySingleDeclaration(this.cancellationToken, out var declaration) &&
+        System.Diagnostics.Debug.Assert(CurrentSymbol is { }, "this.CurrentSymbol is { }");
+        if (CurrentSymbol is ILocalSymbol local &&
+            local.TrySingleDeclaration(cancellationToken, out var declaration) &&
             Scope(declaration) is { } localScope)
         {
-            this.Visit(localScope);
+            Visit(localScope);
         }
-        else if (this.CurrentSymbol.Kind == SymbolKind.Discard &&
-                 Scope(this.context.Node) is { } discardScope)
+        else if (CurrentSymbol.Kind == SymbolKind.Discard &&
+                 Scope(context.Node) is { } discardScope)
         {
-            this.Visit(discardScope);
+            Visit(discardScope);
         }
-        else if (this.CurrentSymbol.Kind == SymbolKind.Parameter &&
-                 Scope(this.context.Node) is { } parameterScope)
+        else if (CurrentSymbol.Kind == SymbolKind.Parameter &&
+                 Scope(context.Node) is { } parameterScope)
         {
-            this.Visit(parameterScope);
+            Visit(parameterScope);
         }
-        else if (this.CurrentSymbol.IsEitherKind(SymbolKind.Field, SymbolKind.Property) &&
-                 this.context.Node.TryFirstAncestorOrSelf(out TypeDeclarationSyntax? containingTypeDeclaration) &&
-                 this.semanticModel.GetNamedType(containingTypeDeclaration, this.cancellationToken) is { } containingType)
+        else if (CurrentSymbol.IsEitherKind(SymbolKind.Field, SymbolKind.Property) &&
+                 context.Node.TryFirstAncestorOrSelf(out TypeDeclarationSyntax? containingTypeDeclaration) &&
+                 semanticModel.GetNamedType(containingTypeDeclaration, cancellationToken) is { } containingType)
         {
-            if (this.CurrentSymbol is IFieldSymbol &&
-                this.CurrentSymbol.TrySingleDeclaration(this.cancellationToken, out FieldDeclarationSyntax? fieldDeclarationSyntax))
+            if (CurrentSymbol is IFieldSymbol &&
+                CurrentSymbol.TrySingleDeclaration(cancellationToken, out FieldDeclarationSyntax? fieldDeclarationSyntax))
             {
-                this.Visit(fieldDeclarationSyntax);
+                Visit(fieldDeclarationSyntax);
             }
-            else if (this.CurrentSymbol is IPropertySymbol &&
-                     this.CurrentSymbol.TrySingleDeclaration(this.cancellationToken, out PropertyDeclarationSyntax? propertyDeclaration) &&
+            else if (CurrentSymbol is IPropertySymbol &&
+                     CurrentSymbol.TrySingleDeclaration(cancellationToken, out PropertyDeclarationSyntax? propertyDeclaration) &&
                      propertyDeclaration.Initializer != null)
             {
-                this.values.Add(propertyDeclaration.Initializer.Value);
+                values.Add(propertyDeclaration.Initializer.Value);
             }
 
-            if (this.context.Node.TryFirstAncestorOrSelf<ConstructorDeclarationSyntax>(out var contextCtor))
+            if (context.Node.TryFirstAncestorOrSelf<ConstructorDeclarationSyntax>(out var contextCtor))
             {
-                this.Visit(contextCtor);
+                Visit(contextCtor);
                 if (contextCtor.ParameterList is { Parameters.Count: > 0 } parameterList &&
-                    this.semanticModel.TryGetSymbol(contextCtor, this.cancellationToken, out var contextCtorSymbol))
+                    semanticModel.TryGetSymbol(contextCtor, cancellationToken, out var contextCtorSymbol))
                 {
-                    using var ctorWalker = ConstructorsWalker.Borrow(containingTypeDeclaration, this.semanticModel, this.cancellationToken);
+                    using var ctorWalker = ConstructorsWalker.Borrow(containingTypeDeclaration, semanticModel, cancellationToken);
                     foreach (var creation in ctorWalker.ObjectCreations)
                     {
-                        this.ctorArgWalker.Visit(creation);
+                        ctorArgWalker.Visit(creation);
                     }
 
-                    using var recursion = Recursion.Borrow(containingType, this.semanticModel, this.cancellationToken);
+                    using var recursion = Recursion.Borrow(containingType, semanticModel, cancellationToken);
                     foreach (var ctor in ctorWalker.NonPrivateCtors)
                     {
                         if (ctor.Initializes(contextCtorSymbol, recursion))
                         {
-                            this.ctorArgWalker.Visit(ctor);
+                            ctorArgWalker.Visit(ctor);
                         }
                     }
 
                     if (contextCtor.Modifiers.Any(SyntaxKind.PrivateKeyword))
                     {
-                        this.values.RemoveAll(
+                        values.RemoveAll(
                             x => x is IdentifierNameSyntax identifierName &&
                                  x.TryFirstAncestorOrSelf<ConstructorDeclarationSyntax>(out var ctor) &&
                                  ctor == contextCtor &&
@@ -474,33 +474,33 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
             }
             else
             {
-                using var ctorWalker = ConstructorsWalker.Borrow(containingTypeDeclaration, this.semanticModel, this.cancellationToken);
+                using var ctorWalker = ConstructorsWalker.Borrow(containingTypeDeclaration, semanticModel, cancellationToken);
                 foreach (var creation in ctorWalker.ObjectCreations)
                 {
-                    if (this.semanticModel.GetSymbolSafe(creation, this.cancellationToken) is { } method)
+                    if (semanticModel.GetSymbolSafe(creation, cancellationToken) is { } method)
                     {
-                        this.HandleInvoke(method, creation.ArgumentList);
+                        HandleInvoke(method, creation.ArgumentList);
                     }
 
-                    this.VisitObjectCreationExpression(creation);
+                    VisitObjectCreationExpression(creation);
                 }
 
                 foreach (var ctor in ctorWalker.NonPrivateCtors)
                 {
-                    this.Visit(ctor);
+                    Visit(ctor);
                 }
             }
 
-            if (this.CurrentSymbol is IFieldSymbol { IsReadOnly: false } or IPropertySymbol { IsReadOnly: false })
+            if (CurrentSymbol is IFieldSymbol { IsReadOnly: false } or IPropertySymbol { IsReadOnly: false })
             {
-                if (Scope(this.context.Node) is { } and not ConstructorDeclarationSyntax)
+                if (Scope(context.Node) is { } and not ConstructorDeclarationSyntax)
                 {
                     while (containingType != null &&
-                           containingType.IsAssignableTo(this.CurrentSymbol.ContainingType, this.semanticModel.Compilation))
+                           containingType.IsAssignableTo(CurrentSymbol.ContainingType, semanticModel.Compilation))
                     {
                         foreach (var reference in containingType.DeclaringSyntaxReferences)
                         {
-                            this.publicMemberWalker.Visit((TypeDeclarationSyntax)reference.GetSyntax(this.cancellationToken));
+                            publicMemberWalker.Visit((TypeDeclarationSyntax)reference.GetSyntax(cancellationToken));
                         }
 
                         containingType = containingType.BaseType;
@@ -512,7 +512,7 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
         SyntaxNode? Scope(SyntaxNode location)
         {
             if (location is SingleVariableDesignationSyntax designation &&
-                this.context.Node is ExpressionSyntax expression &&
+                context.Node is ExpressionSyntax expression &&
                 expression.Kind() != SyntaxKind.DeclarationExpression &&
                 expression.Contains(designation))
             {
@@ -527,26 +527,26 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
     private void HandleAssignedValue(SyntaxNode assigned, ExpressionSyntax value)
     {
         if (assigned is VariableDeclaratorSyntax declarator &&
-            declarator.Identifier.ValueText != this.CurrentSymbol.Name)
+            declarator.Identifier.ValueText != CurrentSymbol.Name)
         {
             return;
         }
 
-        if (this.CurrentSymbol.IsEitherKind(SymbolKind.Local, SymbolKind.Parameter) &&
+        if (CurrentSymbol.IsEitherKind(SymbolKind.Local, SymbolKind.Parameter) &&
             assigned is DeclarationPatternSyntax { Designation: SingleVariableDesignationSyntax singleVariableDesignation } &&
-            singleVariableDesignation.Identifier.ValueText == this.CurrentSymbol.Name)
+            singleVariableDesignation.Identifier.ValueText == CurrentSymbol.Name)
         {
-            this.values.Add(value);
+            values.Add(value);
             return;
         }
 
-        if (this.CurrentSymbol.IsEitherKind(SymbolKind.Local, SymbolKind.Parameter) &&
+        if (CurrentSymbol.IsEitherKind(SymbolKind.Local, SymbolKind.Parameter) &&
             assigned is MemberAccessExpressionSyntax)
         {
             return;
         }
 
-        if (this.context.Node is ElementAccessExpressionSyntax)
+        if (context.Node is ElementAccessExpressionSyntax)
         {
             switch (value)
             {
@@ -559,7 +559,7 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
 
                         foreach (var item in arrayCreation.Initializer.Expressions)
                         {
-                            this.values.Add(item);
+                            values.Add(item);
                         }
                     }
 
@@ -578,16 +578,16 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
                             {
                                 if (kvp.Expressions.Count == 2)
                                 {
-                                    this.values.Add(kvp.Expressions[1]);
+                                    values.Add(kvp.Expressions[1]);
                                 }
                             }
                             else if (item is AssignmentExpressionSyntax assignment)
                             {
-                                this.values.Add(assignment.Right);
+                                values.Add(assignment.Right);
                             }
                             else
                             {
-                                this.values.Add(item);
+                                values.Add(item);
                             }
                         }
                     }
@@ -598,7 +598,7 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
                     {
                         foreach (var item in initializer.Expressions)
                         {
-                            this.values.Add(item);
+                            values.Add(item);
                         }
                     }
 
@@ -617,34 +617,34 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
                 if (nested is IdentifierNameSyntax identifierName &&
                     identifierName.Identifier.ValueText == "value")
                 {
-                    this.values.Add(value);
+                    values.Add(value);
                 }
                 else
                 {
-                    this.values.Add(nested);
+                    values.Add(nested);
                 }
             }
 
             return;
         }
 
-        if (this.semanticModel.TryGetSymbol(assigned, this.cancellationToken, out ISymbol? assignedSymbol))
+        if (semanticModel.TryGetSymbol(assigned, cancellationToken, out ISymbol? assignedSymbol))
         {
-            if (assignedSymbol.IsEquivalentTo(this.CurrentSymbol))
+            if (assignedSymbol.IsEquivalentTo(CurrentSymbol))
             {
-                this.values.Add(value);
+                values.Add(value);
             }
 
             if (assignedSymbol is IParameterSymbol parameter)
             {
-                if (this.outParameters.Contains(parameter))
+                if (outParameters.Contains(parameter))
                 {
-                    this.outValues.Add(value);
+                    outValues.Add(value);
                 }
 
-                if (this.refParameters.Contains(parameter))
+                if (refParameters.Contains(parameter))
                 {
-                    this.values.Add(value);
+                    values.Add(value);
                 }
             }
         }
@@ -652,28 +652,28 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
         bool TryGetSetterWalker(out AssignedValueWalker? walker)
         {
             walker = null;
-            if (!this.CurrentSymbol.IsEitherKind(SymbolKind.Field, SymbolKind.Property))
+            if (!CurrentSymbol.IsEitherKind(SymbolKind.Field, SymbolKind.Property))
             {
                 return false;
             }
 
             if (TryGetProperty(out var property))
             {
-                if (this.memberWalkers.TryGetValue(value, out walker))
+                if (memberWalkers.TryGetValue(value, out walker))
                 {
                     return false;
                 }
 
-                if (property!.TrySingleDeclaration(this.cancellationToken, out var declaration) &&
+                if (property!.TrySingleDeclaration(cancellationToken, out var declaration) &&
                     declaration.TryGetSetter(out var setter))
                 {
                     walker = Borrow(() => new AssignedValueWalker());
-                    this.memberWalkers.Add(value, walker);
-                    walker.CurrentSymbol = this.CurrentSymbol;
-                    walker.semanticModel = this.semanticModel;
-                    walker.cancellationToken = this.cancellationToken;
+                    memberWalkers.Add(value, walker);
+                    walker.CurrentSymbol = CurrentSymbol;
+                    walker.semanticModel = semanticModel;
+                    walker.cancellationToken = cancellationToken;
                     walker.context = new Context(setter, null);
-                    walker.memberWalkers.Parent = this.memberWalkers;
+                    walker.memberWalkers.Parent = memberWalkers;
                     walker.Visit(setter);
                 }
             }
@@ -685,8 +685,8 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
                 result = null;
                 return assigned is ExpressionSyntax assignedExpression &&
                        MemberPath.TrySingle(assignedExpression, out var assignedMember) &&
-                       assignedMember.ValueText != this.CurrentSymbol.Name &&
-                       this.CurrentSymbol.ContainingType.TryFindPropertyRecursive(assignedMember.ValueText, out result);
+                       assignedMember.ValueText != CurrentSymbol.Name &&
+                       CurrentSymbol.ContainingType.TryFindPropertyRecursive(assignedMember.ValueText, out result);
             }
         }
     }
@@ -698,7 +698,7 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
 
         internal Context(SyntaxNode node, StatementSyntax? stopAt)
         {
-            this.Node = node;
+            Node = node;
             this.stopAt = stopAt;
         }
 
@@ -709,7 +709,7 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
 
         internal bool ShouldVisit(SyntaxNode node)
         {
-            if (this.stopAt is { } stopAtStatement &&
+            if (stopAt is { } stopAtStatement &&
                 node is StatementSyntax statement)
             {
                 return statement.IsExecutedBefore(stopAtStatement) != ExecutedBefore.No;
@@ -797,7 +797,7 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
         {
             if (!node.Modifiers.Any(SyntaxKind.PrivateKeyword))
             {
-                this.inner.VisitMethodDeclaration(node);
+                inner.VisitMethodDeclaration(node);
             }
         }
 
@@ -805,13 +805,13 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
         {
             if (!node.Modifiers.Any(SyntaxKind.PrivateKeyword))
             {
-                this.inner.VisitAccessorDeclaration(node);
+                inner.VisitAccessorDeclaration(node);
             }
         }
 
         public override void VisitArrowExpressionClause(ArrowExpressionClauseSyntax node)
         {
-            this.inner.VisitArrowExpressionClause(node);
+            inner.VisitArrowExpressionClause(node);
         }
     }
 
@@ -827,19 +827,19 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
         public override void VisitConstructorDeclaration(ConstructorDeclarationSyntax node)
         {
             if (node.Initializer is { } initializer &&
-                this.inner.semanticModel.TryGetSymbol(initializer, this.inner.cancellationToken, out var chained) &&
-                TypeSymbolComparer.Equal(chained.ContainingType, this.inner.CurrentSymbol.ContainingType))
+                inner.semanticModel.TryGetSymbol(initializer, inner.cancellationToken, out var chained) &&
+                TypeSymbolComparer.Equal(chained.ContainingType, inner.CurrentSymbol.ContainingType))
             {
-                this.inner.HandleInvoke(chained, node.Initializer.ArgumentList);
+                inner.HandleInvoke(chained, node.Initializer.ArgumentList);
             }
         }
 
         public override void VisitObjectCreationExpression(ObjectCreationExpressionSyntax node)
         {
-            if (this.inner.semanticModel.TryGetSymbol(node, this.inner.cancellationToken, out var ctor) &&
-                TypeSymbolComparer.Equal(ctor.ContainingType, this.inner.CurrentSymbol.ContainingType))
+            if (inner.semanticModel.TryGetSymbol(node, inner.cancellationToken, out var ctor) &&
+                TypeSymbolComparer.Equal(ctor.ContainingType, inner.CurrentSymbol.ContainingType))
             {
-                this.inner.HandleInvoke(ctor, node.ArgumentList);
+                inner.HandleInvoke(ctor, node.ArgumentList);
             }
         }
     }
@@ -850,28 +850,28 @@ internal sealed class AssignedValueWalker : PooledWalker<AssignedValueWalker>
 
         internal MemberWalkers? Parent { get; set; }
 
-        private Dictionary<SyntaxNode, AssignedValueWalker> Map => this.Parent?.Map ??
-                                                                   this.map;
+        private Dictionary<SyntaxNode, AssignedValueWalker> Map => Parent?.Map ??
+                                                                   map;
 
         internal void Add(SyntaxNode location, AssignedValueWalker walker)
         {
-            this.Map.Add(location, walker);
+            Map.Add(location, walker);
         }
 
         internal bool TryGetValue(SyntaxNode location, [NotNullWhen(true)] out AssignedValueWalker? walker)
         {
-            return this.Map.TryGetValue(location, out walker);
+            return Map.TryGetValue(location, out walker);
         }
 
         internal void Clear()
         {
-            foreach (var walker in this.map.Values)
+            foreach (var walker in map.Values)
             {
                 ((IDisposable)walker)?.Dispose();
             }
 
-            this.map.Clear();
-            this.Parent = null;
+            map.Clear();
+            Parent = null;
         }
     }
 }

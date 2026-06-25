@@ -14,16 +14,16 @@ public sealed class Issue273 : IDisposable
 
     public Issue273(int x)
     {
-        this.disposable = new Disposable();
+        disposable = new Disposable();
     }
 
     public Issue273(string x)
     {
-        this.disposable = new Disposable();
+        disposable = new Disposable();
     }
 
     public void Dispose()
     {
-        this.disposable.Dispose();
+        disposable.Dispose();
     }
 }

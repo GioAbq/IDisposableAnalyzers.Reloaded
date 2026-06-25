@@ -9,6 +9,6 @@ internal class IDisposableType : QualifiedType
     internal IDisposableType()
         : base("System.IDisposable")
     {
-        this.Dispose = new QualifiedMethod(this, nameof(this.Dispose));
+        Dispose = new QualifiedMethod(this, nameof(Dispose));
     }
 }

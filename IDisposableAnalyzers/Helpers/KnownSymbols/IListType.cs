@@ -11,7 +11,7 @@ internal class IListType : QualifiedType
     internal IListType()
         : base("System.Collections.IList")
     {
-        this.Add = new QualifiedMethod(this, nameof(this.Add));
-        this.Remove = new QualifiedMethod(this, nameof(this.Remove));
+        Add = new QualifiedMethod(this, nameof(Add));
+        Remove = new QualifiedMethod(this, nameof(Remove));
     }
 }

@@ -17,22 +17,22 @@ internal class PooledMemoryStream : Stream
     }
 
     /// <inheritdoc/>
-    public override bool CanRead => !this.disposed;
+    public override bool CanRead => !disposed;
 
     /// <inheritdoc/>
-    public override bool CanSeek => !this.disposed;
+    public override bool CanSeek => !disposed;
 
     /// <inheritdoc/>
-    public override bool CanWrite => !this.disposed;
+    public override bool CanWrite => !disposed;
 
     /// <see cref="MemoryStream.Length"/>
-    public override long Length => this.inner.Length;
+    public override long Length => inner.Length;
 
     /// <inheritdoc/>
     public override long Position
     {
-        get => this.inner.Position;
-        set => this.inner.Position = value;
+        get => inner.Position;
+        set => inner.Position = value;
     }
 
     /// <inheritdoc/>
@@ -42,23 +42,23 @@ internal class PooledMemoryStream : Stream
     }
 
     /// <inheritdoc/>
-    public override long Seek(long offset, SeekOrigin origin) => this.inner.Seek(offset, origin);
+    public override long Seek(long offset, SeekOrigin origin) => inner.Seek(offset, origin);
 
     /// <inheritdoc/>
-    public override void SetLength(long value) => this.inner.SetLength(value);
+    public override void SetLength(long value) => inner.SetLength(value);
 
     /// <inheritdoc/>
     public override int Read(byte[] buffer, int offset, int count)
     {
-        this.CheckDisposed();
-        return this.inner.Read(buffer, offset, count);
+        CheckDisposed();
+        return inner.Read(buffer, offset, count);
     }
 
     /// <inheritdoc/>
     public override void Write(byte[] buffer, int offset, int count)
     {
-        this.CheckDisposed();
-        this.inner.Write(buffer, offset, count);
+        CheckDisposed();
+        inner.Write(buffer, offset, count);
     }
 
     internal static PooledMemoryStream Borrow()
@@ -74,16 +74,16 @@ internal class PooledMemoryStream : Stream
     /// <inheritdoc/>
     protected override void Dispose(bool disposing)
     {
-        if (this.disposed)
+        if (disposed)
         {
             return;
         }
 
-        this.disposed = true;
+        disposed = true;
         if (disposing)
         {
-            this.inner.SetLength(0);
-            Pool.Enqueue(this.inner);
+            inner.SetLength(0);
+            Pool.Enqueue(inner);
         }
 
         base.Dispose(disposing);
@@ -91,9 +91,9 @@ internal class PooledMemoryStream : Stream
 
     private void CheckDisposed()
     {
-        if (this.disposed)
+        if (disposed)
         {
-            throw new ObjectDisposedException(this.GetType().FullName);
+            throw new ObjectDisposedException(GetType().FullName);
         }
     }
 }

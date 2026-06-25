@@ -11,12 +11,12 @@ public sealed class ValueTupleOfFileStreams : IDisposable
     {
         var stream1 = File.OpenRead(file1);
         var stream2 = File.OpenRead(file2);
-        this.tuple = (stream1, stream2);
+        tuple = (stream1, stream2);
     }
 
     public ValueTupleOfFileStreams(string file)
     {
-        this.tuple = (File.OpenRead(file), File.OpenRead(file));
+        tuple = (File.OpenRead(file), File.OpenRead(file));
     }
 
     public static void Local(string file)
@@ -28,7 +28,7 @@ public sealed class ValueTupleOfFileStreams : IDisposable
 
     public void Dispose()
     {
-        this.tuple.Item1.Dispose();
-        this.tuple.Item2.Dispose();
+        tuple.Item1.Dispose();
+        tuple.Item2.Dispose();
     }
 }

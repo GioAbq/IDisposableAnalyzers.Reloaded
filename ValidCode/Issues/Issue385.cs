@@ -12,9 +12,9 @@ public sealed class Issue385 : IDisposable
 
     private Issue385()
     {
-        this.disposable = new System.Reactive.Disposables.CompositeDisposable
+        disposable = new System.Reactive.Disposables.CompositeDisposable
         {
-            this.Xs.ObserveCollectionChangedSlim(signalInitial: false)
+            Xs.ObserveCollectionChangedSlim(signalInitial: false)
                    .Subscribe(_ => {}),
         };
     }
@@ -23,12 +23,12 @@ public sealed class Issue385 : IDisposable
 
     public void Dispose()
     {
-        if (this.disposed)
+        if (disposed)
         {
             return;
         }
 
-        this.disposed = true;
-        this.disposable?.Dispose();
+        disposed = true;
+        disposable?.Dispose();
     }
 }

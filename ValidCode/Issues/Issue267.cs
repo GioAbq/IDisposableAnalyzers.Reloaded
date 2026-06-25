@@ -8,12 +8,12 @@ internal sealed class Issue267 : IDisposable
 
     internal Issue267()
     {
-        this.M(ref this.disposable);
+        M(ref disposable);
     }
 
     public void Dispose()
     {
-        this.disposable?.Dispose();
+        disposable?.Dispose();
     }
 
     private void M(ref Disposable? item)

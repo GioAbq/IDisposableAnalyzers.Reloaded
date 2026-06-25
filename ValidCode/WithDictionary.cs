@@ -10,22 +10,22 @@ public sealed class WithDictionary : IDisposable
 
     public void M(string key)
     {
-        if (this.map.ContainsKey(key))
+        if (map.ContainsKey(key))
         {
             return;
         }
 
         var disposable = new Disposable();
-        this.map.Add(key, disposable);
+        map.Add(key, disposable);
     }
 
     public void Dispose()
     {
-        foreach (var disposable in this.map.Values)
+        foreach (var disposable in map.Values)
         {
             disposable.Dispose();
         }
 
-        this.map.Clear();
+        map.Clear();
     }
 }

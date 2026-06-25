@@ -10,7 +10,7 @@ public class AssignedWithCreatedAndInjected
 
     public AssignedWithCreatedAndInjected()
     {
-        this.disposable = new Disposable();
+        disposable = new Disposable();
     }
 
     public AssignedWithCreatedAndInjected(IDisposable disposable)

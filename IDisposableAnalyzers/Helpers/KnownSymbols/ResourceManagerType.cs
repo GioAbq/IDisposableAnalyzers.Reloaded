@@ -10,7 +10,7 @@ internal class ResourceManagerType : QualifiedType
     internal ResourceManagerType()
         : base("System.Resources.ResourceManager")
     {
-        this.GetStream = new QualifiedMethod(this, nameof(this.GetStream));
-        this.GetResourceSet = new QualifiedMethod(this, nameof(this.GetResourceSet));
+        GetStream = new QualifiedMethod(this, nameof(GetStream));
+        GetResourceSet = new QualifiedMethod(this, nameof(GetResourceSet));
     }
 }

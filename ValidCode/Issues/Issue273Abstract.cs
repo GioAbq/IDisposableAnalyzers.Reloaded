@@ -10,7 +10,7 @@ public abstract class Issue273Abstract : IDisposable
 
     public void Dispose()
     {
-        this.Dispose(disposing: true);
+        Dispose(disposing: true);
         GC.SuppressFinalize(this);
     }
 

@@ -13,7 +13,7 @@ internal class IHostedServiceType : QualifiedType
         : base("Microsoft.Extensions.Hosting.IHostedService")
     {
         var parameters = ImmutableArray.Create(QualifiedParameter.Create(new QualifiedType("System.Threading.CancellationToken")));
-        this.StartAsync = new QualifiedOverload(this, nameof(this.StartAsync), parameters);
-        this.StopAsync = new QualifiedOverload(this, nameof(this.StopAsync), parameters);
+        StartAsync = new QualifiedOverload(this, nameof(StartAsync), parameters);
+        StopAsync = new QualifiedOverload(this, nameof(StopAsync), parameters);
     }
 }

@@ -27,29 +27,29 @@ internal sealed class RecursiveValues : IEnumerator<ExpressionSyntax>
     {
     }
 
-    object IEnumerator.Current => this.Current;
+    object IEnumerator.Current => Current;
 
-    public ExpressionSyntax Current => this.values[this.recursiveIndex];
+    public ExpressionSyntax Current => values[recursiveIndex];
 
-    internal bool IsEmpty => this.rawValues.Count == 0;
+    internal bool IsEmpty => rawValues.Count == 0;
 
     public bool MoveNext()
     {
-        if (this.recursiveIndex < this.values.Count - 1)
+        if (recursiveIndex < values.Count - 1)
         {
-            this.recursiveIndex++;
+            recursiveIndex++;
             return true;
         }
 
-        if (this.rawIndex < this.rawValues.Count - 1)
+        if (rawIndex < rawValues.Count - 1)
         {
-            this.rawIndex++;
-            if (!this.AddRecursiveValues(this.rawValues[this.rawIndex]))
+            rawIndex++;
+            if (!AddRecursiveValues(rawValues[rawIndex]))
             {
-                return this.MoveNext();
+                return MoveNext();
             }
 
-            this.recursiveIndex++;
+            recursiveIndex++;
             return true;
         }
 
@@ -58,18 +58,18 @@ internal sealed class RecursiveValues : IEnumerator<ExpressionSyntax>
 
     public void Reset()
     {
-        this.recursiveIndex = -1;
+        recursiveIndex = -1;
     }
 
     public void Dispose()
     {
-        this.values.Clear();
-        this.checkedLocations.Clear();
-        this.rawValues = null!;
-        this.rawIndex = -1;
-        this.recursiveIndex = -1;
-        this.semanticModel = null!;
-        this.cancellationToken = CancellationToken.None;
+        values.Clear();
+        checkedLocations.Clear();
+        rawValues = null!;
+        rawIndex = -1;
+        recursiveIndex = -1;
+        semanticModel = null!;
+        cancellationToken = CancellationToken.None;
         Cache.Enqueue(this);
     }
 
@@ -85,7 +85,7 @@ internal sealed class RecursiveValues : IEnumerator<ExpressionSyntax>
     private bool AddRecursiveValues(ExpressionSyntax assignedValue)
     {
         if (assignedValue.IsMissing ||
-            !this.checkedLocations.Add(assignedValue))
+            !checkedLocations.Add(assignedValue))
         {
             return false;
         }
@@ -94,21 +94,21 @@ internal sealed class RecursiveValues : IEnumerator<ExpressionSyntax>
             argument.RefOrOutKeyword.IsKind(SyntaxKind.OutKeyword))
         {
             if (assignedValue.TryFirstAncestor(out InvocationExpressionSyntax? invocation) &&
-                this.semanticModel.TryGetSymbol(invocation, this.cancellationToken, out var target) &&
-                target.TrySingleMethodDeclaration(this.cancellationToken, out var targetDeclaration))
+                semanticModel.TryGetSymbol(invocation, cancellationToken, out var target) &&
+                target.TrySingleMethodDeclaration(cancellationToken, out var targetDeclaration))
             {
                 if (targetDeclaration.TryFindParameter(argument, out var parameter) &&
-                    this.semanticModel.TryGetSymbol(parameter, this.cancellationToken, out var parameterSymbol))
+                    semanticModel.TryGetSymbol(parameter, cancellationToken, out var parameterSymbol))
                 {
-                    using var walker = AssignedValueWalker.Borrow(parameterSymbol, this.semanticModel, this.cancellationToken);
+                    using var walker = AssignedValueWalker.Borrow(parameterSymbol, semanticModel, cancellationToken);
                     walker.HandleInvoke(target, invocation.ArgumentList);
-                    return this.AddManyRecursively(walker.Values);
+                    return AddManyRecursively(walker.Values);
                 }
 
                 return false;
             }
 
-            this.values.Add(assignedValue);
+            values.Add(assignedValue);
             return true;
         }
 
@@ -122,73 +122,73 @@ internal sealed class RecursiveValues : IEnumerator<ExpressionSyntax>
             case LiteralExpressionSyntax _:
             case ObjectCreationExpressionSyntax _:
             case TypeOfExpressionSyntax _:
-                this.values.Add(assignedValue);
+                values.Add(assignedValue);
                 return true;
             case BinaryExpressionSyntax { Left: { }, OperatorToken.ValueText: "as" } binary:
-                return this.AddRecursiveValues(binary.Left);
+                return AddRecursiveValues(binary.Left);
             case BinaryExpressionSyntax { Left: { }, OperatorToken.ValueText: "??", Right: { } } binary:
-                var left = this.AddRecursiveValues(binary.Left);
-                var right = this.AddRecursiveValues(binary.Right);
+                var left = AddRecursiveValues(binary.Left);
+                var right = AddRecursiveValues(binary.Right);
                 return left || right;
             case CastExpressionSyntax cast:
-                return this.AddRecursiveValues(cast.Expression);
+                return AddRecursiveValues(cast.Expression);
             case ConditionalExpressionSyntax { WhenTrue: { }, WhenFalse: { } } conditional:
-                var whenTrue = this.AddRecursiveValues(conditional.WhenTrue);
-                var whenFalse = this.AddRecursiveValues(conditional.WhenFalse);
+                var whenTrue = AddRecursiveValues(conditional.WhenTrue);
+                var whenFalse = AddRecursiveValues(conditional.WhenFalse);
                 return whenTrue || whenFalse;
             case SwitchExpressionSyntax { Arms: { } arms }:
                 var added = false;
                 foreach (var arm in arms)
                 {
-                    added |= this.AddRecursiveValues(arm.Expression);
+                    added |= AddRecursiveValues(arm.Expression);
                 }
 
                 return added;
             case AwaitExpressionSyntax awaitExpression:
-                using (var walker = ReturnValueWalker.Borrow(awaitExpression, ReturnValueSearch.RecursiveInside, this.semanticModel, this.cancellationToken))
+                using (var walker = ReturnValueWalker.Borrow(awaitExpression, ReturnValueSearch.RecursiveInside, semanticModel, cancellationToken))
                 {
-                    return this.AddManyRecursively(walker.Values);
+                    return AddManyRecursively(walker.Values);
                 }
 
             case ConditionalAccessExpressionSyntax { WhenNotNull: { } whenNotNull }:
-                return this.AddRecursiveValues(whenNotNull);
+                return AddRecursiveValues(whenNotNull);
         }
 
-        if (this.semanticModel.TryGetSymbol(assignedValue, this.cancellationToken, out var symbol))
+        if (semanticModel.TryGetSymbol(assignedValue, cancellationToken, out var symbol))
         {
             switch (symbol)
             {
                 case ILocalSymbol _:
-                    using (var walker = AssignedValueWalker.Borrow(assignedValue, this.semanticModel, this.cancellationToken))
+                    using (var walker = AssignedValueWalker.Borrow(assignedValue, semanticModel, cancellationToken))
                     {
-                        return this.AddManyRecursively(walker.Values);
+                        return AddManyRecursively(walker.Values);
                     }
 
                 case IParameterSymbol _:
-                    this.values.Add(assignedValue);
-                    using (var walker = AssignedValueWalker.Borrow(assignedValue, this.semanticModel, this.cancellationToken))
+                    values.Add(assignedValue);
+                    using (var walker = AssignedValueWalker.Borrow(assignedValue, semanticModel, cancellationToken))
                     {
-                        return this.AddManyRecursively(walker.Values);
+                        return AddManyRecursively(walker.Values);
                     }
 
                 case IFieldSymbol _:
-                    this.values.Add(assignedValue);
+                    values.Add(assignedValue);
                     return true;
                 case IPropertySymbol property
                     when property is { ContainingType.MetadataName: "Task`1", MetadataName: "Result" } &&
                      assignedValue is MemberAccessExpressionSyntax { Expression: { } expression }:
-                    return this.AddRecursiveValues(expression);
+                    return AddRecursiveValues(expression);
                 case IMethodSymbol method
                     when method is { ContainingType.MetadataName: "TaskAwaiter`1", MetadataName: "GetResult" } &&
                          assignedValue is InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax { Expression: InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax { Expression: { } expression, Name: IdentifierNameSyntax { Identifier.ValueText: "GetAwaiter" } } } } }:
-                    return this.AddRecursiveValues(expression);
+                    return AddRecursiveValues(expression);
                 case IMethodSymbol method
                     when method is { ContainingType.MetadataName: "Interlocked", MetadataName: "Exchange" } &&
                          assignedValue is InvocationExpressionSyntax { ArgumentList.Arguments: { Count: 2 } arguments }:
-                    using (var walker = AssignedValueWalker.Borrow(arguments[0].Expression, this.semanticModel, this.cancellationToken))
+                    using (var walker = AssignedValueWalker.Borrow(arguments[0].Expression, semanticModel, cancellationToken))
                     {
-                        return this.AddManyRecursively(walker.Values) &&
-                               this.AddRecursiveValues(arguments[1].Expression);
+                        return AddManyRecursively(walker.Values) &&
+                               AddRecursiveValues(arguments[1].Expression);
                     }
 
                 case IMethodSymbol { DeclaringSyntaxReferences.Length: 0 } method:
@@ -197,22 +197,22 @@ internal sealed class RecursiveValues : IEnumerator<ExpressionSyntax>
                         !parent.IsKind(SyntaxKind.SimpleMemberAccessExpression) &&
                         Disposable.AssumeIsIdentity(method))
                     {
-                        return this.AddRecursiveValues(parent);
+                        return AddRecursiveValues(parent);
                     }
                     else
                     {
-                        this.values.Add(assignedValue);
+                        values.Add(assignedValue);
                         return true;
                     }
 
                 case IPropertySymbol { DeclaringSyntaxReferences.Length: 0 }:
-                    this.values.Add(assignedValue);
+                    values.Add(assignedValue);
                     return true;
                 case IPropertySymbol _:
                 case IMethodSymbol _:
-                    using (var walker = ReturnValueWalker.Borrow(assignedValue, ReturnValueSearch.RecursiveInside, this.semanticModel, this.cancellationToken))
+                    using (var walker = ReturnValueWalker.Borrow(assignedValue, ReturnValueSearch.RecursiveInside, semanticModel, cancellationToken))
                     {
-                        return this.AddManyRecursively(walker.Values);
+                        return AddManyRecursively(walker.Values);
                     }
             }
         }
@@ -225,7 +225,7 @@ internal sealed class RecursiveValues : IEnumerator<ExpressionSyntax>
         var addedAny = false;
         foreach (var value in newValues)
         {
-            addedAny |= this.AddRecursiveValues(value);
+            addedAny |= AddRecursiveValues(value);
         }
 
         return addedAny;

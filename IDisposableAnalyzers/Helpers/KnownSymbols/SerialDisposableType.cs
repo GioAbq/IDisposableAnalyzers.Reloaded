@@ -9,6 +9,6 @@ internal class SerialDisposableType : QualifiedType
     internal SerialDisposableType()
         : base("System.Reactive.Disposables.SerialDisposable")
     {
-        this.Disposable = new QualifiedProperty(this, nameof(this.Disposable));
+        Disposable = new QualifiedProperty(this, nameof(Disposable));
     }
 }

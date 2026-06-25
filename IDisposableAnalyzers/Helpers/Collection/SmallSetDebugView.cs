@@ -14,5 +14,5 @@ internal class SmallSetDebugView<T>
     }
 
     [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
-    internal T[] Items => this.set.ToArray();
+    internal T[] Items => set.ToArray();
 }

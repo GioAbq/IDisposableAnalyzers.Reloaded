@@ -9,6 +9,6 @@ internal class CompositeDisposableType : QualifiedType
     internal CompositeDisposableType()
         : base("System.Reactive.Disposables.CompositeDisposable")
     {
-        this.Add = new QualifiedMethod(this, nameof(this.Add));
+        Add = new QualifiedMethod(this, nameof(Add));
     }
 }

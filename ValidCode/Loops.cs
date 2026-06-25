@@ -11,13 +11,13 @@ public sealed class Loops : IDisposable
 
     public void Update()
     {
-        foreach (var disposable in this.disposables)
+        foreach (var disposable in disposables)
         {
             disposable.Dispose();
         }
 
-        this.disposables.Clear();
-        this.disposables.Add(new Disposable());
+        disposables.Clear();
+        disposables.Add(new Disposable());
     }
 
     public Stream? DisposeBefore(string[] fileNames)
@@ -117,7 +117,7 @@ public sealed class Loops : IDisposable
 
     public void Dispose()
     {
-        foreach (var disposable in this.disposables)
+        foreach (var disposable in disposables)
         {
             disposable.Dispose();
         }

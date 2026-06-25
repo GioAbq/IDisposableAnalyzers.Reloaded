@@ -10,11 +10,11 @@ public sealed class Issue298 : IDisposable
     public Issue298(IObservable<object> observable)
     {
         observable.Subscribe(x => Console.WriteLine(x))
-                  .DisposeWith(this.disposable);
+                  .DisposeWith(disposable);
     }
 
     public void Dispose()
     {
-        this.disposable.Dispose();
+        disposable.Dispose();
     }
 }

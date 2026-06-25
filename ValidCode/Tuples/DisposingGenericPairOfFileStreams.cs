@@ -12,17 +12,17 @@ public sealed class DisposingGenericPairOfFileStreams : IDisposable
     {
         var stream1 = File.OpenRead(file1);
         var stream2 = File.OpenRead(file2);
-        this.pair = Pair.Create(stream1, stream2);
+        pair = Pair.Create(stream1, stream2);
     }
 
     public DisposingGenericPairOfFileStreams(string file)
     {
-        this.pair = Pair.Create(File.OpenRead(file), File.OpenRead(file));
+        pair = Pair.Create(File.OpenRead(file), File.OpenRead(file));
     }
 
     public DisposingGenericPairOfFileStreams(int i)
     {
-        this.pair = new Pair<FileStream>(File.OpenRead(i.ToString()), File.OpenRead(i.ToString()));
+        pair = new Pair<FileStream>(File.OpenRead(i.ToString()), File.OpenRead(i.ToString()));
     }
 
     public static void LocalPairOfFileStreams(string file)
@@ -34,7 +34,7 @@ public sealed class DisposingGenericPairOfFileStreams : IDisposable
 
     public void Dispose()
     {
-        this.pair.Dispose();
+        pair.Dispose();
     }
 
     private static class Pair
@@ -60,8 +60,8 @@ public sealed class DisposingGenericPairOfFileStreams : IDisposable
         public void Dispose()
         {
 #pragma warning disable IDISP007 // Don't dispose injected
-            this.item1.Dispose();
-            (this.item2 as IDisposable)?.Dispose();
+            item1.Dispose();
+            (item2 as IDisposable)?.Dispose();
 #pragma warning restore IDISP007
         }
     }

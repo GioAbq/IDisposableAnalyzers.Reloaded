@@ -12,13 +12,13 @@ public sealed class C
     {
         this.stream = stream;
         this.stream = StaticStream;
-        this.Stream = stream;
-        this.Stream = StaticStream;
+        Stream = stream;
+        Stream = StaticStream;
     }
 
     public Stream Stream
     {
-        get { return this.stream; }
-        private set { this.stream = value; }
+        get { return stream; }
+        private set { stream = value; }
     }
 }

@@ -10,9 +10,9 @@ public class Returned
 {
     void Consume()
     {
-        using var fileOpenReadProperty = this.FileOpenReadProperty;
-        using var fileOpenRead = this.FileOpenRead();
-        using var yieldReturnFileOpenRead = this.YieldReturnFileOpenRead().Single();
+        using var fileOpenReadProperty = FileOpenReadProperty;
+        using var fileOpenRead = FileOpenRead();
+        using var yieldReturnFileOpenRead = YieldReturnFileOpenRead().Single();
     }
 
 #pragma warning disable IDISP012 // Property should not return created disposable

@@ -10,7 +10,7 @@ internal class HttpResponseType : QualifiedType
     internal HttpResponseType()
         : base("Microsoft.AspNetCore.Http.HttpResponse")
     {
-        this.RegisterForDispose = new QualifiedMethod(this, nameof(this.RegisterForDispose));
-        this.RegisterForDisposeAsync = new QualifiedMethod(this,  nameof(this.RegisterForDisposeAsync));
+        RegisterForDispose = new QualifiedMethod(this, nameof(RegisterForDispose));
+        RegisterForDisposeAsync = new QualifiedMethod(this,  nameof(RegisterForDisposeAsync));
     }
 }

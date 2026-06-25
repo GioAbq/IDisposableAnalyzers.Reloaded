@@ -13,20 +13,20 @@ internal sealed class UsagesWalker : PooledWalker<UsagesWalker>
     private SemanticModel semanticModel = null!;
     private CancellationToken cancellationToken;
 
-    internal IReadOnlyList<IdentifierNameSyntax> Usages => this.usages;
+    internal IReadOnlyList<IdentifierNameSyntax> Usages => usages;
 
     public override void VisitIdentifierName(IdentifierNameSyntax node)
     {
         if (IsMatch())
         {
-            this.usages.Add(node);
+            usages.Add(node);
         }
 
         bool IsMatch()
         {
             return NameMatches() &&
-                   this.semanticModel.TryGetSymbol(node, this.cancellationToken, out var nodeSymbol) &&
-                   nodeSymbol.IsEquivalentTo(this.symbol);
+                   semanticModel.TryGetSymbol(node, cancellationToken, out var nodeSymbol) &&
+                   nodeSymbol.IsEquivalentTo(symbol);
 
             bool NameMatches()
             {
@@ -37,10 +37,10 @@ internal sealed class UsagesWalker : PooledWalker<UsagesWalker>
 
                 if (node.Identifier.ValueText[0] == '@')
                 {
-                    return node.Identifier.ValueText.IsParts("@", this.symbol.Name);
+                    return node.Identifier.ValueText.IsParts("@", symbol.Name);
                 }
 
-                return node.Identifier.ValueText == this.symbol.Name;
+                return node.Identifier.ValueText == symbol.Name;
             }
         }
     }
@@ -87,9 +87,9 @@ internal sealed class UsagesWalker : PooledWalker<UsagesWalker>
 
     protected override void Clear()
     {
-        this.usages.Clear();
-        this.symbol = null!;
-        this.semanticModel = null!;
-        this.cancellationToken = CancellationToken.None;
+        usages.Clear();
+        symbol = null!;
+        semanticModel = null!;
+        cancellationToken = CancellationToken.None;
     }
 }

@@ -12,7 +12,7 @@ public class Issue320
 
     public void M2()
     {
-        var (stream, n) = this.M1();
+        var (stream, n) = M1();
         stream.Dispose();
     }
 }

@@ -12,17 +12,17 @@ public sealed class LeaveOpenFields : IDisposable
 
     public LeaveOpenFields(string fileName)
     {
-        this.stream = File.OpenRead(fileName);
-        this.reader = new StreamReader(this.stream, new UTF8Encoding(), true, 1024, leaveOpen: true);
+        stream = File.OpenRead(fileName);
+        reader = new StreamReader(stream, new UTF8Encoding(), true, 1024, leaveOpen: true);
     }
 
-    public string? ReadLine() => this.reader.ReadLine();
+    public string? ReadLine() => reader.ReadLine();
 
-    public int ReadByte() => this.stream.ReadByte();
+    public int ReadByte() => stream.ReadByte();
 
     public void Dispose()
     {
-        this.stream.Dispose();
-        this.reader.Dispose();
+        stream.Dispose();
+        reader.Dispose();
     }
 }

@@ -10,20 +10,20 @@ public sealed class Issue273Concrete : Issue273Abstract, IDisposable
     public Issue273Concrete(int x)
         : base(x)
     {
-        this.disposable = new Disposable();
+        disposable = new Disposable();
     }
 
     public Issue273Concrete(string x)
         : base(x.Length)
     {
-        this.disposable = new Disposable();
+        disposable = new Disposable();
     }
 
     protected override void Dispose(bool disposing)
     {
         if (disposing)
         {
-            this.disposable.Dispose();
+            disposable.Dispose();
         }
 
         base.Dispose(disposing);

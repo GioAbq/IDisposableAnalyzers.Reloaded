@@ -10,21 +10,21 @@ public class DictionaryOfIntAndStream
 
     public DictionaryOfIntAndStream()
     {
-        this.streams[0] = File.OpenRead(string.Empty);
+        streams[0] = File.OpenRead(string.Empty);
     }
 
     public Stream Get(int i)
     {
-        return this.streams[i];
+        return streams[i];
     }
 
     public void Set(int i, string fileName)
     {
-        if (this.streams.TryGetValue(i, out var stream))
+        if (streams.TryGetValue(i, out var stream))
         {
             stream.Dispose();
         }
 
-        this.streams[i] = File.OpenRead(fileName);
+        streams[i] = File.OpenRead(fileName);
     }
 }

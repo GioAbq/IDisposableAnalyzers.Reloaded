@@ -13,26 +13,26 @@ public class Methods
 
     public Methods()
     {
-        var value = this.StatementBody();
-        value = this.StatementBody(1);
+        var value = StatementBody();
+        value = StatementBody(1);
         value = StatementBodyWithOptionalParameter(value);
         value = StatementBodyWithOptionalParameter(value, null);
         value = StatementBodyWithOptionalParameter(value, new[] { value });
-        value = this.ExpressionBody();
-        value = this.ExpressionBody(1);
-        value = this.Cycle1();
-        value = this.Cycle2();
+        value = ExpressionBody();
+        value = ExpressionBody(1);
+        value = Cycle1();
+        value = Cycle2();
         value = value;
     }
 
     public IDisposable StatementBody()
     {
-        return this.StatementBody();
+        return StatementBody();
     }
 
     public IDisposable StatementBody(int value)
     {
-        return this.StatementBody(value);
+        return StatementBody(value);
     }
 
     private static IDisposable StatementBodyWithOptionalParameter(IDisposable value, IEnumerable<IDisposable>? values = null)
@@ -45,57 +45,57 @@ public class Methods
         return value;
     }
 
-    public Disposable ExpressionBody() => this.ExpressionBody();
+    public Disposable ExpressionBody() => ExpressionBody();
 
-    public IDisposable ExpressionBody(int value) => this.ExpressionBody(value);
+    public IDisposable ExpressionBody(int value) => ExpressionBody(value);
 
-    public IDisposable Cycle1() => this.Cycle2();
+    public IDisposable Cycle1() => Cycle2();
 
-    public IDisposable Cycle2() => this.Cycle1();
+    public IDisposable Cycle2() => Cycle1();
 
     public void NotUsingRecursive()
     {
-        var value1 = this.StatementBody();
-        var value2 = this.StatementBody(1);
+        var value1 = StatementBody();
+        var value2 = StatementBody(1);
         var value3 = StatementBodyWithOptionalParameter(value1);
         var value4 = StatementBodyWithOptionalParameter(value1, null);
         var value5 = StatementBodyWithOptionalParameter(value1, new[] { value1 });
-        var value6 = this.ExpressionBody();
-        var value7 = this.ExpressionBody(1);
-        var value8 = this.Cycle1();
-        var value9 = this.Cycle2();
+        var value6 = ExpressionBody();
+        var value7 = ExpressionBody(1);
+        var value8 = Cycle1();
+        var value9 = Cycle2();
     }
 
     public void UsingRecursive()
     {
-        using (var item = this.ExpressionBody())
+        using (var item = ExpressionBody())
         {
         }
 
-        using (this.ExpressionBody())
+        using (ExpressionBody())
         {
         }
 
-        using (var item = this.Cycle1())
+        using (var item = Cycle1())
         {
         }
 
-        using (this.Cycle1())
+        using (Cycle1())
         {
         }
     }
 
     public void SameAsInCtor()
     {
-        var value = this.StatementBody();
-        value = this.StatementBody(1);
+        var value = StatementBody();
+        value = StatementBody(1);
         value = StatementBodyWithOptionalParameter(value);
         value = StatementBodyWithOptionalParameter(value, null);
         value = StatementBodyWithOptionalParameter(value, new[] { value });
-        value = this.ExpressionBody();
-        value = this.ExpressionBody(1);
-        value = this.Cycle1();
-        value = this.Cycle2();
+        value = ExpressionBody();
+        value = ExpressionBody(1);
+        value = Cycle1();
+        value = Cycle2();
         value = value;
     }
 

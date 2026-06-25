@@ -12,11 +12,11 @@ sealed class DisposeWith : IDisposable
 
     public DisposeWith()
     {
-        this.disposable = File.OpenRead(string.Empty).DisposeWith(this.compositeDisposable);
+        disposable = File.OpenRead(string.Empty).DisposeWith(compositeDisposable);
     }
 
     public void Dispose()
     {
-        this.compositeDisposable.Dispose();
+        compositeDisposable.Dispose();
     }
 }

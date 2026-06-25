@@ -214,11 +214,11 @@ public static class DocumentationTests
     {
         private DescriptorInfo(DiagnosticAnalyzer analyzer, DiagnosticDescriptor descriptor)
         {
-            this.Analyzer = analyzer;
-            this.Descriptor = descriptor;
-            this.DocumentationFile = new MarkdownFile(Path.Combine(DocumentsDirectory.FullName, descriptor.Id + ".md"));
-            this.AnalyzerFile = CodeFile.Find(analyzer.GetType());
-            this.Stub = CreateStub(descriptor);
+            Analyzer = analyzer;
+            Descriptor = descriptor;
+            DocumentationFile = new MarkdownFile(Path.Combine(DocumentsDirectory.FullName, descriptor.Id + ".md"));
+            AnalyzerFile = CodeFile.Find(analyzer.GetType());
+            Stub = CreateStub(descriptor);
         }
 
         public DiagnosticAnalyzer Analyzer { get; }
@@ -239,7 +239,7 @@ public static class DocumentationTests
             }
         }
 
-        public override string ToString() => this.Descriptor.Id;
+        public override string ToString() => Descriptor.Id;
 
         private static string CreateStub(DiagnosticDescriptor descriptor)
         {
@@ -312,17 +312,17 @@ Or put this at the top of the file to disable all instances.
     {
         public MarkdownFile(string name)
         {
-            this.Name = name;
+            Name = name;
             if (File.Exists(name))
             {
-                this.AllText = File.ReadAllText(name);
-                this.AllLines = File.ReadAllLines(name);
+                AllText = File.ReadAllText(name);
+                AllLines = File.ReadAllLines(name);
             }
         }
 
         public string Name { get; }
 
-        public bool Exists => File.Exists(this.Name);
+        public bool Exists => File.Exists(Name);
 
         public string AllText { get; }
 
@@ -335,12 +335,12 @@ Or put this at the top of the file to disable all instances.
 
         public CodeFile(string name)
         {
-            this.Name = name;
+            Name = name;
         }
 
         public string Name { get; }
 
-        public string Uri => "https://github.com/GioAbq/IDisposableAnalyzers.Reloaded/blob/master" + this.Name[SolutionDirectory.FullName.Length..]
+        public string Uri => "https://github.com/GioAbq/IDisposableAnalyzers.Reloaded/blob/master" + Name[SolutionDirectory.FullName.Length..]
                                                                                                          .Replace("\\", "/", StringComparison.InvariantCulture);
 
         public static CodeFile Find(Type type)

@@ -10,7 +10,7 @@ internal class WebApplication : QualifiedType
     internal WebApplication()
         : base("Microsoft.AspNetCore.Builder.WebApplication")
     {
-        this.Run = new QualifiedMethod(this,      nameof(this.Run));
-        this.RunAsync = new QualifiedMethod(this, nameof(this.RunAsync));
+        Run = new QualifiedMethod(this,      nameof(Run));
+        RunAsync = new QualifiedMethod(this, nameof(RunAsync));
     }
 }

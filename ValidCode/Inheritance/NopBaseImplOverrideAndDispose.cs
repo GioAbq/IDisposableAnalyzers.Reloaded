@@ -10,7 +10,7 @@ class NopBaseImplOverrideAndDispose : NopBase
     {
         if (disposing)
         {
-            this.stream.Dispose();
+            stream.Dispose();
         }
 
         base.Dispose(disposing);

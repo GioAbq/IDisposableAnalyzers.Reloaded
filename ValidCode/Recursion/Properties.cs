@@ -10,51 +10,51 @@ public sealed class Properties : IDisposable
 
     public Properties()
     {
-        var value = this.StatementBody;
-        value = this.ExpressionBody;
-        value = this.ExpressionBodyGetter;
-        value = this.StatementBodyRecursiveAccessors;
-        value = this.ExpressionBodyRecursiveAccessors;
-        value = this.StatementBodyCycle1;
-        value = this.StatementBodyCycle2;
-        value = this.StatementBodyCycle3;
-        value = this.ExpressionBodyCycle1;
-        value = this.ExpressionBodyCycle2;
-        value = this.ExpressionBodyCycle3;
-        value = this.WithBackingField1;
-        value = this.WithBackingField2;
+        var value = StatementBody;
+        value = ExpressionBody;
+        value = ExpressionBodyGetter;
+        value = StatementBodyRecursiveAccessors;
+        value = ExpressionBodyRecursiveAccessors;
+        value = StatementBodyCycle1;
+        value = StatementBodyCycle2;
+        value = StatementBodyCycle3;
+        value = ExpressionBodyCycle1;
+        value = ExpressionBodyCycle2;
+        value = ExpressionBodyCycle3;
+        value = WithBackingField1;
+        value = WithBackingField2;
     }
 
     public IDisposable StatementBody
     {
         get
         {
-            return this.StatementBody;
+            return StatementBody;
         }
     }
 
-    public IDisposable ExpressionBody => this.ExpressionBody;
+    public IDisposable ExpressionBody => ExpressionBody;
 
     public IDisposable ExpressionBodyGetter
     {
-        get => this.ExpressionBodyGetter;
+        get => ExpressionBodyGetter;
     }
 
     public IDisposable StatementBodyRecursiveAccessors
     {
         get
         {
-            return this.StatementBodyRecursiveAccessors;
+            return StatementBodyRecursiveAccessors;
         }
 
         set
         {
-            if (value == this.StatementBodyRecursiveAccessors)
+            if (value == StatementBodyRecursiveAccessors)
             {
                 return;
             }
 
-            this.StatementBodyRecursiveAccessors = value;
+            StatementBodyRecursiveAccessors = value;
         }
     }
 
@@ -62,17 +62,17 @@ public sealed class Properties : IDisposable
     {
         get
         {
-            return this.ExpressionBodyRecursiveAccessors;
+            return ExpressionBodyRecursiveAccessors;
         }
 
         set
         {
-            if (value == this.ExpressionBodyRecursiveAccessors)
+            if (value == ExpressionBodyRecursiveAccessors)
             {
                 return;
             }
 
-            this.ExpressionBodyRecursiveAccessors = value;
+            ExpressionBodyRecursiveAccessors = value;
         }
     }
 
@@ -80,74 +80,74 @@ public sealed class Properties : IDisposable
     {
         get
         {
-            return this.StatementBodyCycle2;
+            return StatementBodyCycle2;
         }
 
         set
         {
-            if (value == this.StatementBodyCycle2)
+            if (value == StatementBodyCycle2)
             {
                 return;
             }
 
-            this.StatementBodyCycle2 = value;
+            StatementBodyCycle2 = value;
         }
     }
 
     public IDisposable StatementBodyCycle2
     {
-        get => this.StatementBodyCycle3;
+        get => StatementBodyCycle3;
         set
         {
-            if (value == this.StatementBodyCycle3)
+            if (value == StatementBodyCycle3)
             {
                 return;
             }
 
-            this.StatementBodyCycle3 = value;
+            StatementBodyCycle3 = value;
         }
     }
 
     public IDisposable StatementBodyCycle3
     {
-        get => this.StatementBodyCycle1;
+        get => StatementBodyCycle1;
         set
         {
-            if (value == this.StatementBodyCycle1)
+            if (value == StatementBodyCycle1)
             {
                 return;
             }
 
-            this.StatementBodyCycle1 = value;
+            StatementBodyCycle1 = value;
         }
     }
 
-    public IDisposable ExpressionBodyCycle1 => this.ExpressionBodyCycle2;
+    public IDisposable ExpressionBodyCycle1 => ExpressionBodyCycle2;
 
-    public IDisposable ExpressionBodyCycle2 => this.ExpressionBodyCycle3;
+    public IDisposable ExpressionBodyCycle2 => ExpressionBodyCycle3;
 
-    public IDisposable ExpressionBodyCycle3 => this.ExpressionBodyCycle1;
+    public IDisposable ExpressionBodyCycle3 => ExpressionBodyCycle1;
 
     public IDisposable? WithBackingField1
     {
         get
         {
-            return this.withBackingField1;
+            return withBackingField1;
         }
 
         set
         {
-            if (Equals(value, this.withBackingField1))
+            if (Equals(value, withBackingField1))
             {
                 return;
             }
 
-            if (value != null && this.withBackingField2 != null)
+            if (value != null && withBackingField2 != null)
             {
-                this.WithBackingField2 = null;
+                WithBackingField2 = null;
             }
 
-            this.withBackingField1 = value;
+            withBackingField1 = value;
         }
     }
 
@@ -155,151 +155,151 @@ public sealed class Properties : IDisposable
     {
         get
         {
-            return this.withBackingField2;
+            return withBackingField2;
         }
 
         set
         {
-            if (Equals(value, this.withBackingField2))
+            if (Equals(value, withBackingField2))
             {
                 return;
             }
 
-            if (value != null && this.withBackingField1 != null)
+            if (value != null && withBackingField1 != null)
             {
-                this.WithBackingField1 = null;
+                WithBackingField1 = null;
             }
 
-            this.withBackingField2 = value;
+            withBackingField2 = value;
         }
     }
 
     public void Dispose()
     {
 #pragma warning disable IDISP007 // Don't dispose injected
-        this.withBackingField1?.Dispose();
-        this.withBackingField2?.Dispose();
-        this.StatementBody.Dispose();
-        this.ExpressionBody.Dispose();
-        this.ExpressionBodyGetter.Dispose();
-        this.StatementBodyRecursiveAccessors.Dispose();
-        this.ExpressionBodyRecursiveAccessors.Dispose();
-        this.StatementBodyCycle1.Dispose();
-        this.StatementBodyCycle2.Dispose();
-        this.StatementBodyCycle3.Dispose();
-        this.ExpressionBodyCycle1.Dispose();
-        this.ExpressionBodyCycle2.Dispose();
-        this.ExpressionBodyCycle3.Dispose();
-        this.WithBackingField1?.Dispose();
-        this.WithBackingField2?.Dispose();
+        withBackingField1?.Dispose();
+        withBackingField2?.Dispose();
+        StatementBody.Dispose();
+        ExpressionBody.Dispose();
+        ExpressionBodyGetter.Dispose();
+        StatementBodyRecursiveAccessors.Dispose();
+        ExpressionBodyRecursiveAccessors.Dispose();
+        StatementBodyCycle1.Dispose();
+        StatementBodyCycle2.Dispose();
+        StatementBodyCycle3.Dispose();
+        ExpressionBodyCycle1.Dispose();
+        ExpressionBodyCycle2.Dispose();
+        ExpressionBodyCycle3.Dispose();
+        WithBackingField1?.Dispose();
+        WithBackingField2?.Dispose();
 #pragma warning restore IDISP007 // Don't dispose injected
     }
 
     public void SameAsInCtor()
     {
-        var value = this.StatementBody;
-        value = this.ExpressionBody;
-        value = this.ExpressionBodyGetter;
-        value = this.StatementBodyRecursiveAccessors;
-        value = this.ExpressionBodyRecursiveAccessors;
-        value = this.StatementBodyCycle1;
-        value = this.StatementBodyCycle2;
-        value = this.StatementBodyCycle3;
-        value = this.ExpressionBodyCycle1;
-        value = this.ExpressionBodyCycle2;
-        value = this.ExpressionBodyCycle3;
-        value = this.WithBackingField1;
-        value = this.WithBackingField2;
+        var value = StatementBody;
+        value = ExpressionBody;
+        value = ExpressionBodyGetter;
+        value = StatementBodyRecursiveAccessors;
+        value = ExpressionBodyRecursiveAccessors;
+        value = StatementBodyCycle1;
+        value = StatementBodyCycle2;
+        value = StatementBodyCycle3;
+        value = ExpressionBodyCycle1;
+        value = ExpressionBodyCycle2;
+        value = ExpressionBodyCycle3;
+        value = WithBackingField1;
+        value = WithBackingField2;
     }
 
     public void UsingRecursive()
     {
-        using (var item = this.StatementBody)
+        using (var item = StatementBody)
         {
         }
 
-        using (this.StatementBody)
+        using (StatementBody)
         {
         }
 
-        using (var item = this.ExpressionBody)
+        using (var item = ExpressionBody)
         {
         }
 
-        using (this.ExpressionBody)
+        using (ExpressionBody)
         {
         }
 
-        using (var item = this.ExpressionBodyGetter)
+        using (var item = ExpressionBodyGetter)
         {
         }
 
-        using (this.ExpressionBodyGetter)
+        using (ExpressionBodyGetter)
         {
         }
 
 #pragma warning disable IDISP007 // Don't dispose injected
-        using (var item = this.StatementBodyRecursiveAccessors)
+        using (var item = StatementBodyRecursiveAccessors)
         {
         }
 
-        using (this.StatementBodyRecursiveAccessors)
+        using (StatementBodyRecursiveAccessors)
         {
         }
 
-        using (var item = this.ExpressionBodyRecursiveAccessors)
+        using (var item = ExpressionBodyRecursiveAccessors)
         {
         }
 
-        using (this.ExpressionBodyRecursiveAccessors)
+        using (ExpressionBodyRecursiveAccessors)
         {
         }
 
-        using (var item = this.StatementBodyCycle1)
+        using (var item = StatementBodyCycle1)
         {
         }
 
-        using (this.StatementBodyCycle1)
+        using (StatementBodyCycle1)
         {
         }
 
-        using (var item = this.ExpressionBodyCycle1)
+        using (var item = ExpressionBodyCycle1)
         {
         }
 
-        using (this.ExpressionBodyCycle1)
+        using (ExpressionBodyCycle1)
         {
         }
 
-        using (var item = this.WithBackingField1)
+        using (var item = WithBackingField1)
         {
         }
 
-        using (this.WithBackingField1)
+        using (WithBackingField1)
         {
         }
 
-        using (var item = this.withBackingField1)
+        using (var item = withBackingField1)
         {
         }
 
-        using (this.withBackingField1)
+        using (withBackingField1)
         {
         }
 
-        using (var item = this.WithBackingField2)
+        using (var item = WithBackingField2)
         {
         }
 
-        using (this.WithBackingField2)
+        using (WithBackingField2)
         {
         }
 
-        using (var item = this.withBackingField2)
+        using (var item = withBackingField2)
         {
         }
 
-        using (this.withBackingField2)
+        using (withBackingField2)
         {
         }
 #pragma warning restore IDISP007 // Don't dispose injected

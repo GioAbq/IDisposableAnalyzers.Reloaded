@@ -4,15 +4,15 @@ public partial class PartialClass
 {
     protected virtual void Dispose(bool disposing)
     {
-        if (this.disposed)
+        if (disposed)
         {
             return;
         }
 
-        this.disposed = true;
+        disposed = true;
         if (disposing)
         {
-            this.disposable.Dispose();
+            disposable.Dispose();
         }
     }
 }

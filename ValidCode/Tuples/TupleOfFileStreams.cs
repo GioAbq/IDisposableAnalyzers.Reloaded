@@ -11,17 +11,17 @@ public sealed class TupleOfFileStreams : IDisposable
     {
         var stream1 = File.OpenRead(file1);
         var stream2 = File.OpenRead(file2);
-        this.tuple = Tuple.Create(stream1, stream2);
+        tuple = Tuple.Create(stream1, stream2);
     }
 
     public TupleOfFileStreams(string file)
     {
-        this.tuple = Tuple.Create(File.OpenRead(file), File.OpenRead(file));
+        tuple = Tuple.Create(File.OpenRead(file), File.OpenRead(file));
     }
 
     public TupleOfFileStreams(int file)
     {
-        this.tuple = new Tuple<FileStream, FileStream>(File.OpenRead(file.ToString()), File.OpenRead(file.ToString()));
+        tuple = new Tuple<FileStream, FileStream>(File.OpenRead(file.ToString()), File.OpenRead(file.ToString()));
     }
 
     public static void LocalTupleOfFileStreams(string file)
@@ -33,7 +33,7 @@ public sealed class TupleOfFileStreams : IDisposable
 
     public void Dispose()
     {
-        this.tuple.Item1.Dispose();
-        this.tuple.Item2.Dispose();
+        tuple.Item1.Dispose();
+        tuple.Item2.Dispose();
     }
 }

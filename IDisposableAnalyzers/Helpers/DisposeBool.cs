@@ -9,10 +9,10 @@ internal readonly struct DisposeBool
 
     internal DisposeBool(InvocationExpressionSyntax invocation)
     {
-        this.Invocation = invocation;
+        Invocation = invocation;
     }
 
-    internal ArgumentSyntax Argument => this.Invocation.ArgumentList.Arguments[0];
+    internal ArgumentSyntax Argument => Invocation.ArgumentList.Arguments[0];
 
     internal static DisposeBool? Match(InvocationExpressionSyntax candidate)
     {

@@ -13,18 +13,18 @@ internal sealed class DisposeWalker : ExecutionWalker<DisposeWalker>
 
     private DisposeWalker()
     {
-        this.SearchScope = SearchScope.Instance;
+        SearchScope = SearchScope.Instance;
     }
 
-    internal IReadOnlyList<DisposeCall> Invocations => this.invocations;
+    internal IReadOnlyList<DisposeCall> Invocations => invocations;
 
-    internal IReadOnlyList<IdentifierNameSyntax> Identifiers => this.identifiers;
+    internal IReadOnlyList<IdentifierNameSyntax> Identifiers => identifiers;
 
     public override void VisitInvocationExpression(InvocationExpressionSyntax node)
     {
-        if (DisposeCall.MatchAny(node, this.SemanticModel, this.CancellationToken) is { } dispose)
+        if (DisposeCall.MatchAny(node, SemanticModel, CancellationToken) is { } dispose)
         {
-            this.invocations.Add(dispose);
+            invocations.Add(dispose);
         }
 
         base.VisitInvocationExpression(node);
@@ -32,7 +32,7 @@ internal sealed class DisposeWalker : ExecutionWalker<DisposeWalker>
 
     public override void VisitIdentifierName(IdentifierNameSyntax node)
     {
-        this.identifiers.Add(node);
+        identifiers.Add(node);
         base.VisitIdentifierName(node);
     }
 
@@ -72,9 +72,9 @@ internal sealed class DisposeWalker : ExecutionWalker<DisposeWalker>
 
     internal bool IsMemberDisposed(ISymbol member)
     {
-        foreach (var invocation in this.invocations)
+        foreach (var invocation in invocations)
         {
-            if (invocation.IsDisposing(member, this.SemanticModel, this.CancellationToken))
+            if (invocation.IsDisposing(member, SemanticModel, CancellationToken))
             {
                 return true;
             }
@@ -82,13 +82,13 @@ internal sealed class DisposeWalker : ExecutionWalker<DisposeWalker>
 
         if (member is IPropertySymbol { OverriddenProperty: { } overridden })
         {
-            return this.IsMemberDisposed(overridden);
+            return IsMemberDisposed(overridden);
         }
 
-        foreach (var identifier in this.identifiers)
+        foreach (var identifier in identifiers)
         {
             if (member.Name == identifier.Identifier.ValueText &&
-                this.SemanticModel.TryGetSymbol(identifier, this.CancellationToken, out var candidate) &&
+                SemanticModel.TryGetSymbol(identifier, CancellationToken, out var candidate) &&
                 SymbolComparer.Equal(member, candidate))
             {
                 return true;
@@ -100,8 +100,8 @@ internal sealed class DisposeWalker : ExecutionWalker<DisposeWalker>
 
     protected override void Clear()
     {
-        this.invocations.Clear();
-        this.identifiers.Clear();
+        invocations.Clear();
+        identifiers.Clear();
         base.Clear();
     }
 }

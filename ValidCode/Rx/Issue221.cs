@@ -11,25 +11,25 @@ sealed class Issue221 : IDisposable
 
     public Issue221(IObservable<object>? observable = null)
     {
-        this.subscription = observable?.Subscribe(_ => { });
+        subscription = observable?.Subscribe(_ => { });
     }
 
     public void Dispose()
     {
-        if (this.disposed)
+        if (disposed)
         {
             return;
         }
 
-        this.disposed = true;
-        this.subscription?.Dispose();
+        disposed = true;
+        subscription?.Dispose();
     }
 
     private void ThrowIfDisposed()
     {
-        if (this.disposed)
+        if (disposed)
         {
-            throw new ObjectDisposedException(this.GetType().FullName);
+            throw new ObjectDisposedException(GetType().FullName);
         }
     }
 }

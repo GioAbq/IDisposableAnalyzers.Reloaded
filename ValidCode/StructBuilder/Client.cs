@@ -1,6 +1,6 @@
-﻿using System.Threading;
-using System;
+﻿using System;
 using System.Net.Sockets;
+using System.Threading;
 
 namespace ValidCode.StructBuilder;
 
@@ -15,7 +15,7 @@ internal sealed class Client : IDisposable
 
     public async Task<int> M(bool rth)
     {
-        this.ThrowIfDisposed();
+        ThrowIfDisposed();
         var id = Request.GetNextValidId();
         using var request = new Request()
             .Append(6,             "message")
@@ -26,29 +26,29 @@ internal sealed class Client : IDisposable
             .Append("abc",         "text")
             .Append((string?)null, "empty");
 
-        await this.socket.SendAsync(request.LengthPrefixed(), SocketFlags.None, CancellationToken.None).ConfigureAwait(false);
+        await socket.SendAsync(request.LengthPrefixed(), SocketFlags.None, CancellationToken.None).ConfigureAwait(false);
         return id;
     }
 
     public void Dispose()
     {
-        if (this.disposed)
+        if (disposed)
         {
             return;
         }
 
-        this.disposed = true;
-        this.socket.Dispose();
+        disposed = true;
+        socket.Dispose();
     }
 
     internal Task ConnectAsync(int port)
     {
-        return this.socket.ConnectAsync(new IPEndPoint(new IPAddress(new byte[] { 127, 0, 0, 1 }), port));
+        return socket.ConnectAsync(new IPEndPoint(new IPAddress(new byte[] { 127, 0, 0, 1 }), port));
     }
 
     private void ThrowIfDisposed()
     {
-        if (this.disposed)
+        if (disposed)
         {
             throw new ObjectDisposedException(nameof(Client));
         }

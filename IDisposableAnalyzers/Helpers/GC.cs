@@ -15,10 +15,10 @@ internal static class GC
 
         internal SuppressFinalize(InvocationExpressionSyntax invocation)
         {
-            this.Invocation = invocation;
+            Invocation = invocation;
         }
 
-        internal ArgumentSyntax Argument => this.Invocation.ArgumentList.Arguments[0];
+        internal ArgumentSyntax Argument => Invocation.ArgumentList.Arguments[0];
 
         internal static SuppressFinalize? Match(InvocationExpressionSyntax candidate, SemanticModel semanticModel, CancellationToken cancellationToken)
         {

@@ -12,12 +12,12 @@ public sealed class WithListOfTuples : IDisposable
     public void M(string file1, string file2)
     {
         var tuple = Tuple.Create(File.OpenRead(file1), File.OpenRead(file2));
-        this.xs.Add(tuple);
+        xs.Add(tuple);
     }
 
     public void Dispose()
     {
-        foreach (var tuple in this.xs)
+        foreach (var tuple in xs)
         {
             tuple.Item1.Dispose();
             tuple.Item2.Dispose();

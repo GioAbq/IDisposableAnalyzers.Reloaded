@@ -10,6 +10,6 @@ internal class IEnumerableType : QualifiedType
     internal IEnumerableType()
         : base("System.Collections.IEnumerable")
     {
-        this.GetEnumerator = new QualifiedMethod(this, nameof(this.GetEnumerator));
+        GetEnumerator = new QualifiedMethod(this, nameof(GetEnumerator));
     }
 }

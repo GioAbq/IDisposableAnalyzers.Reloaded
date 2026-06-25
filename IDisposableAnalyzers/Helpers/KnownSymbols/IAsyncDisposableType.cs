@@ -9,6 +9,6 @@ internal class IAsyncDisposableType : QualifiedType
     internal IAsyncDisposableType()
         : base("System.IAsyncDisposable")
     {
-        this.DisposeAsync = new QualifiedMethod(this, nameof(this.DisposeAsync));
+        DisposeAsync = new QualifiedMethod(this, nameof(DisposeAsync));
     }
 }

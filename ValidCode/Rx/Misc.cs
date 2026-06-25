@@ -20,27 +20,27 @@ public sealed class Misc : IDisposable
 
     public Misc(IObservable<object> observable)
     {
-        this.subscription1 = observable.Subscribe(_ => { });
-        this.subscription2 = observable?.Subscribe(_ => { });
-        this.singleAssignmentDisposable.Disposable = observable?.Subscribe(_ => { });
+        subscription1 = observable.Subscribe(_ => { });
+        subscription2 = observable?.Subscribe(_ => { });
+        singleAssignmentDisposable.Disposable = observable?.Subscribe(_ => { });
     }
 
-    public string? Text => this.AddAndReturnToString();
+    public string? Text => AddAndReturnToString();
     
     public IDisposable M(bool b) => b ? Disposable.Create(() => { }) : System.Reactive.Disposables.Disposable.Empty;
 
     internal string? AddAndReturnToString()
     {
-        return this.compositeDisposable.AddAndReturn(new ValidCode.Disposable())?.ToString() +
-               this.compositeDisposable.AddAndReturn(File.OpenRead(string.Empty))?.ToString();
+        return compositeDisposable.AddAndReturn(new ValidCode.Disposable())?.ToString() +
+               compositeDisposable.AddAndReturn(File.OpenRead(string.Empty))?.ToString();
     }
     
     public void Dispose()
     {
-        this.subscription1.Dispose();
-        this.subscription2?.Dispose();
-        this.singleAssignmentDisposable.Dispose();
-        this.compositeDisposable.Dispose();
+        subscription1.Dispose();
+        subscription2?.Dispose();
+        singleAssignmentDisposable.Dispose();
+        compositeDisposable.Dispose();
     }
 
     private static IObservable<object> Create(int i)

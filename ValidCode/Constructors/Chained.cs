@@ -14,6 +14,6 @@ public class Chained
 
     public Chained(int n)
     {
-        this.disposable = null;
+        disposable = null;
     }
 }

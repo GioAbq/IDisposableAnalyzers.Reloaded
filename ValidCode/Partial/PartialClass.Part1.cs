@@ -11,15 +11,15 @@ public partial class PartialClass : IDisposable
 
     public void Dispose()
     {
-        this.Dispose(true);
+        Dispose(true);
         GC.SuppressFinalize(this);
     }
 
     protected virtual void ThrowIfDisposed()
     {
-        if (this.disposed)
+        if (disposed)
         {
-            throw new ObjectDisposedException(this.GetType().FullName);
+            throw new ObjectDisposedException(GetType().FullName);
         }
     }
 }
