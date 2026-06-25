@@ -11,6 +11,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # GitVersion.MsBuild needs the full history; a shallow clone fails the build.
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
@@ -18,10 +20,10 @@ jobs:
           global-json-file: global.json
 
       - name: Restore
-        run: dotnet restore IDisposableAnalyzers.sln
+        run: dotnet restore IDisposableAnalyzers.Reloaded.slnx
 
       - name: Build
-        run: dotnet build IDisposableAnalyzers.sln -c Release --no-restore
+        run: dotnet build IDisposableAnalyzers.Reloaded.slnx -c Release --no-restore
 
       - name: Test
-        run: dotnet test IDisposableAnalyzers.sln -c Release --no-build
+        run: dotnet test IDisposableAnalyzers.Reloaded.slnx -c Release --no-build
