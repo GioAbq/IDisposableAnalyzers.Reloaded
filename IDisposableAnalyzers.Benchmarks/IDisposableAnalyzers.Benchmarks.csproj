@@ -21,7 +21,7 @@
     <PackageReference Include="BenchmarkDotNet" Version="0.13.12" />
     <PackageReference Include="Gu.Analyzers" Version="2.0.3" PrivateAssets="all" />
     <PackageReference Include="Gu.Roslyn.Asserts" Version="4.3.0" />
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.5.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.3.0" />
     <!-- NUnit kept as a framework reference only (no test adapter): the [Explicit] CodeGen utility
          uses NUnit attributes. This project is a BenchmarkDotNet CLI (Program.Main), not a test project. -->
     <PackageReference Include="NUnit" Version="3.14.0" />
