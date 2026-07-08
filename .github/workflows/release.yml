@@ -17,17 +17,9 @@ jobs:
         with:
           global-json-file: global.json
 
-      - name: Restore
-        run: dotnet restore IDisposableAnalyzers.Reloaded.slnx
-
-      - name: Build
-        run: dotnet build IDisposableAnalyzers.Reloaded.slnx -c Release --no-restore
-
-      - name: Test
-        run: dotnet test IDisposableAnalyzers.Reloaded.slnx -c Release --no-build
-
-      - name: Pack
-        run: dotnet pack IDisposableAnalyzers/IDisposableAnalyzers.csproj -c Release --no-build -o artifacts
-
-      - name: Push to NuGet
-        run: dotnet nuget push "artifacts/*.nupkg" -k ${{ secrets.NUGET_API_KEY }} -s https://api.nuget.org/v3/index.json --skip-duplicate
+      # Publish depends on Pack -> Test -> Compile -> Restore, so the tagged commit is fully
+      # built and tested before it is pushed to nuget.org.
+      - name: Publish (NUKE)
+        run: dotnet run --project ./build/_build.csproj -- Publish
+        env:
+          NuGetApiKey: ${{ secrets.NUGET_API_KEY }}

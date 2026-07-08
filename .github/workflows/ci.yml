@@ -19,11 +19,5 @@ jobs:
         with:
           global-json-file: global.json
 
-      - name: Restore
-        run: dotnet restore IDisposableAnalyzers.Reloaded.slnx
-
-      - name: Build
-        run: dotnet build IDisposableAnalyzers.Reloaded.slnx -c Release --no-restore
-
-      - name: Test
-        run: dotnet test IDisposableAnalyzers.Reloaded.slnx -c Release --no-build
+      - name: Test (NUKE)
+        run: dotnet run --project ./build/_build.csproj -- Test
