@@ -24,7 +24,7 @@
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.5.0" />
     <!-- NUnit kept as a framework reference only (no test adapter): the [Explicit] CodeGen utility
          uses NUnit attributes. This project is a BenchmarkDotNet CLI (Program.Main), not a test project. -->
-    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit" Version="4.6.1" />
     <PackageReference Include="StyleCop.Analyzers" Version="1.2.0-beta.556" PrivateAssets="all" />
   </ItemGroup>
 
